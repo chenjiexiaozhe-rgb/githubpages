@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>英语语法系统学习全书指南：旋元佑《语法俱乐部》× DK《人人学英语 英语语法全书》</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --warning: #9c4607;
+      --focus: #162e51;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans SC', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans SC', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans SC', 'Public Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans SC', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --warning-rule: 5px solid var(--warning);
+      --button-ground: 0 2px 0 var(--primary);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top masthead */
+    .masthead {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) 0 var(--space-lg);
+    }
+
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .index-header-en {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .index-header-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .hero-block {
+      padding: var(--space-lg) 0 var(--space-md) 0;
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-lede {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--error {
+      border-left: var(--error-rule);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--positive {
+      border-left: var(--positive-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--warning {
+      border-left: var(--warning-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .stat-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sidebar TOC & Progress */
+    .sidebar {
+      position: sticky;
+      top: var(--space-md);
+      border-top: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .sidebar-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .toc-link.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .toc-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+
+    .toc-link.is-active .toc-badge {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+
+    .toc-score {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .toc-link.is-active .toc-score {
+      color: var(--primary-container);
+    }
+
+    .sidebar-actions {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Search & Filter Toolbar */
+    .search-toolbar {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .chip-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .search-status {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--small {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    /* Focus rings (Handbook Treatment 4) */
+    .button:focus-visible,
+    .chip-btn:focus-visible,
+    .toc-link:focus-visible,
+    .quiz-opt:focus-visible,
+    .matrix-cell:focus-visible,
+    .lab-tab:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Sections & Modules */
+    .grammar-module {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 3px solid var(--on-surface);
+    }
+
+    .grammar-module:first-of-type {
+      padding-top: 0;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 34px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+    }
+
+    .status-tag--en {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .module-summary {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 66ch;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    h4.mini-heading {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: var(--space-md) 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: 1.35rem;
+      max-width: 68ch;
+    }
+
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .formula {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1rem 0.45rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .tag-ok {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--positive);
+      background: var(--background);
+      border: 1px solid var(--positive);
+      padding: 0.05rem 0.35rem;
+      margin-right: var(--space-xs);
+    }
+
+    .tag-err {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--error);
+      background: var(--background);
+      border: 1px solid var(--error);
+      padding: 0.05rem 0.35rem;
+      margin-right: var(--space-xs);
+    }
+
+    .tag-rule {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.05rem 0.4rem;
+      margin-right: var(--space-xs);
+    }
+
+    /* Tables (Handbook: no vertical lines, no zebra stripes) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    table.hb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.hb-table thead th {
+      font-weight: 800;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    table.hb-table tbody td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Dual-column comparison / traps grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    /* Syntax Schematic SVG & Flow Diagram Container */
+    .schematic-box {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .schematic-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .flow-node {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .flow-node--accent {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .flow-node-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .flow-node-body {
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details (secondary master examples) */
+    details.hb-details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin: var(--space-md) 0;
+    }
+
+    details.hb-details summary {
+      cursor: pointer;
+      padding: var(--space-sm) 0;
+      font-weight: 700;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      list-style: none;
+    }
+
+    details.hb-details summary::-webkit-details-marker { display: none; }
+
+    details.hb-details .details-body {
+      padding: var(--space-sm) 0 var(--space-md) var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+    }
+
+    /* Interactive Lab Box */
+    .lab-panel {
+      container-type: inline-size;
+      border: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .lab-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .lab-tab {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .lab-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .lab-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .sentence-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .tok {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .tok-role {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .tok-word {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .tok.is-modifier {
+      background: var(--surface-container-low);
+      border-style: dashed;
+    }
+
+    .tok.is-peeled {
+      opacity: 0.28;
+      text-decoration: line-through;
+    }
+
+    .tok.is-core {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* 3x4 Tense Matrix */
+    .tense-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-cell {
+      min-height: 54px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.8125rem;
+    }
+
+    .matrix-cell:hover {
+      background: var(--primary-container);
+    }
+
+    .matrix-cell.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-cell-name { font-weight: 700; }
+    .matrix-cell-form { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.85; }
+
+    @container (max-width: 560px) {
+      .tense-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Quiz Section */
+    .quiz-block {
+      margin-top: var(--space-xl);
+      border-top: 2px solid var(--primary);
+      padding-top: var(--space-lg);
+    }
+
+    .quiz-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-q-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--background);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 800;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 800;
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: var(--inset-rule);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      display: none;
+    }
+
+    .quiz-feedback.is-open {
+      display: block;
+    }
+
+    .quiz-feedback.is-pass {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.is-fail {
+      border-left-color: var(--error);
+    }
+
+    /* Filter highlight & dimming */
+    .is-hidden-by-filter {
+      display: none !important;
+    }
+
+    mark.search-hit {
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    /* Mobile TOC bar (hidden on desktop) */
+    .mobile-toc-bar {
+      display: none;
+      margin-bottom: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .inline-notice {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .footer-note {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 920px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      aside.sidebar {
+        display: none;
+      }
+      .mobile-toc-bar {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-sm); }
+      .masthead { padding: var(--space-md) var(--space-sm) 0 var(--space-sm); }
+      aside.sidebar { display: none; }
+      .lab-panel { padding: var(--space-md); }
+      .quiz-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="index-header">
+      <span class="index-header-en">SYSTEMATIC ENGLISH GRAMMAR HANDBOOK · MODULES 01–08</span>
+      <span class="index-header-meta">旋元佑《英语魔法师之语法俱乐部》 × DK《新视觉·人人学英语 英语语法全书》全系融合版</span>
+    </div>
+
+    <div class="hero-block">
+      <h1 class="hero-title">英语语法系统学习与即时检测手册</h1>
+      <p class="hero-lede">
+        循序渐进掌握英语语法的底层骨架与视觉图解逻辑：从简单句五大核心句型出发，经由介词维度与主谓一致、动词 12 时态矩阵、非谓语三剑客、修饰语排序、虚拟语气时间退格、三大从句与对等平行，最终打通从句降维简化与倒装强调的高阶句法。
+      </p>
+
+      <div class="hero-stats-grid">
+        <div class="inset">
+          <span class="stat-label">体系进度 / 已浏览掌握模块</span>
+          <div class="stat-value" id="stat-modules-done">0 / 8</div>
+          <div class="stat-desc" id="stat-modules-hint">建议按 01 → 08 顺序学习，也可随时跳章复习</div>
+        </div>
+        <div class="inset">
+          <span class="stat-label">交互测验 / 累计答题与正确率</span>
+          <div class="stat-value" id="stat-quiz-score">0 / 32 (0%)</div>
+          <div class="stat-desc" id="stat-quiz-hint">每章配备 4 道诊断题，作答即刻锁定并展示病理剖析</div>
+        </div>
+        <div class="inset">
+          <span class="stat-label">学习状态 / 进度自动同步</span>
+          <div class="stat-value" id="stat-sync-status">就绪</div>
+          <div class="stat-desc">答题记录与掌握标记在重新打开时自动恢复</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <!-- Desktop Sidebar TOC -->
+    <aside class="sidebar" aria-label="章节快速导航">
+      <h2 class="sidebar-title">语法学习路线图 (01–08)</h2>
+      <ul class="toc-list" id="desktop-toc-list">
+        <li><button type="button" class="toc-link is-active" onclick="jumpToModule('mod-01')" data-toc="mod-01"><span class="toc-badge">01</span><span>五大基本句型</span><span class="toc-score" id="toc-score-mod-01">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-02')" data-toc="mod-02"><span class="toc-badge">02</span><span>介词与主谓一致</span><span class="toc-score" id="toc-score-mod-02">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-03')" data-toc="mod-03"><span class="toc-badge">03</span><span>动词 12 时态矩阵</span><span class="toc-score" id="toc-score-mod-03">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-04')" data-toc="mod-04"><span class="toc-badge">04</span><span>非谓语动词三剑客</span><span class="toc-score" id="toc-score-mod-04">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-05')" data-toc="mod-05"><span class="toc-badge">05</span><span>形容词、副词与比较</span><span class="toc-score" id="toc-score-mod-05">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-06')" data-toc="mod-06"><span class="toc-badge">06</span><span>虚拟语气与时间退格</span><span class="toc-score" id="toc-score-mod-06">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-07')" data-toc="mod-07"><span class="toc-badge">07</span><span>三大从句与平行结构</span><span class="toc-score" id="toc-score-mod-07">0/4</span></button></li>
+        <li><button type="button" class="toc-link" onclick="jumpToModule('mod-08')" data-toc="mod-08"><span class="toc-badge">08</span><span>从句简化、倒装与强调</span><span class="toc-score" id="toc-score-mod-08">0/4</span></button></li>
+      </ul>
+
+      <div class="sidebar-actions">
+        <button type="button" class="button button--secondary button--small" onclick="exportStudyNotes()">
+          <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>导出错题与复习清单</span>
+        </button>
+        <button type="button" class="button button--secondary button--small" id="btn-reset-all" onclick="resetAllProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span>重置全部学习进度</span>
+        </button>
+        <div class="inline-notice" id="global-action-msg" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <!-- Mobile TOC Bar -->
+      <div class="mobile-toc-bar">
+        <div class="field-group">
+          <label class="field-label" for="mobile-jump-select">快速切换语法模块</label>
+          <select id="mobile-jump-select" class="select-input" onchange="jumpToModule(this.value)">
+            <option value="mod-01">01 · 五大基本句型与简单句核心</option>
+            <option value="mod-02">02 · 介词维度网络与主谓一致铁律</option>
+            <option value="mod-03">03 · 动词 12 时态矩阵与状态动词</option>
+            <option value="mod-04">04 · 非谓语动词：不定式、动名词、分词</option>
+            <option value="mod-05">05 · 修饰语：形容词排序与副词位置</option>
+            <option value="mod-06">06 · 虚拟语气与时间退格原理</option>
+            <option value="mod-07">07 · 三大从句与对等平行结构</option>
+            <option value="mod-08">08 · 从句简化、倒装句与强调句型</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search & View Filter Toolbar -->
+      <section class="search-toolbar" aria-label="语法检索与考点过滤">
+        <div class="search-row">
+          <div class="field-group">
+            <label class="field-label" for="grammar-search-input">快速检索语法规则、术语或陷阱关键词</label>
+            <span class="field-hint">输入如：OSASCOMP、垂悬分词、主将从现、had、whether、not only、to V、独立主格</span>
+            <input type="search" id="grammar-search-input" class="text-input" oninput="applySearchAndFilter()" placeholder="输入关键词即时定位...">
+          </div>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="button button--secondary" onclick="clearSearch()">清除检索</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">复习聚焦模式（按内容性质筛选展示板块）</span>
+          <div class="filter-chips" role="group" aria-label="内容类型过滤">
+            <button type="button" class="chip-btn is-selected" data-filter="all" onclick="setFocusFilter('all')">全部系统内容</button>
+            <button type="button" class="chip-btn" data-filter="rule" onclick="setFocusFilter('rule')">核心规则与公式</button>
+            <button type="button" class="chip-btn" data-filter="trap" onclick="setFocusFilter('trap')">考场易错诊所</button>
+            <button type="button" class="chip-btn" data-filter="compare" onclick="setFocusFilter('compare')">旋元佑 × DK 对比</button>
+            <button type="button" class="chip-btn" data-filter="quiz" onclick="setFocusFilter('quiz')">仅看章末检测题</button>
+          </div>
+        </div>
+        <div class="search-status" id="search-status-text" aria-live="polite">当前显示全部 8 大语法模块及 32 道配套检测题。</div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 01: BASIC SENTENCE PATTERNS -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-01">
+        <div class="module-header">
+          <span class="step-badge">01</span>
+          <span class="status-tag">底层骨架</span>
+          <span class="status-tag status-tag--en">Ch.1 Simple Sentences</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-01', this)" id="master-btn-mod-01">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">五大基本句型与简单句核心哲学</h2>
+        <p class="module-summary">任何长难句脱去介词短语、从句与分词修饰后，底层永远只是一套“主语 + 谓语”的简单句骨架，而动词的性质直接决定了全句的句型。</p>
+
+        <div class="split-grid" data-kind="compare">
+          <div class="inset">
+            <h3 class="sub-heading" style="margin-top:0;">旋元佑《语法俱乐部》：剥洋葱法则</h3>
+            <p>面对繁复的长难句，切忌逐字硬译。把表示时间、地点、方式的修饰成分（介词短语、定状语从句、分词短语）一层层剥除后，留下的必然只是由一套 <span class="formula">Subject + Verb</span> 构成的简单句骨架。</p>
+          </div>
+          <div class="inset">
+            <h3 class="sub-heading" style="margin-top:0;">DK《人人学英语》：建筑积木视角</h3>
+            <p>简单句是所有复合结构的“建筑基石（Building Blocks）”。掌握五大核心组件——主语（S）、动词（V）、宾语（O）、补语（C）及不计入句型的状语（Adv），就能像拼积木一样拆解与组装任意句子。</p>
+          </div>
+        </div>
+
+        <div class="schematic-box" data-kind="rule">
+          <div class="schematic-caption">核心句型判定 4 步快速决策流（Verbs Dictate Sentence Patterns）</div>
+          <div class="flow-steps">
+            <div class="flow-node">
+              <div class="flow-node-title">第 1 步：锁定谓语动词 V</div>
+              <div class="flow-node-body">先划掉时间、地点介词短语与副词，集中锁定核心动词。</div>
+            </div>
+            <div class="flow-node">
+              <div class="flow-node-title">第 2 步：需要宾语 O 吗？</div>
+              <div class="flow-node-body">动作是否跨越主语传递给实体受体？否为不及物 V<sub>i</sub>，是为及物 V<sub>t</sub>。</div>
+            </div>
+            <div class="flow-node">
+              <div class="flow-node-title">第 3 步：V<sub>i</sub> 后需补语 SC 吗？</div>
+              <div class="flow-node-body">语义已完整 → <span class="formula">S + V<sub>i</sub></span>；需等号补述 → <span class="formula">S + V<sub>i</sub> + SC</span>。</div>
+            </div>
+            <div class="flow-node flow-node--accent">
+              <div class="flow-node-title">第 4 步：V<sub>t</sub> 后的实体关系</div>
+              <div class="flow-node-body">1宾无补 → <span class="formula">S+V<sub>t</sub>+O</span>；人+物双宾 → <span class="formula">S+V<sub>t</sub>+IO+DO</span>；满足 O=OC → <span class="formula">S+V<sub>t</sub>+O+OC</span>。</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">五大基本句型全景矩阵与转换机制</h3>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>句型编号</th>
+                <th>动词分类</th>
+                <th>需要宾语</th>
+                <th>需要补语</th>
+                <th>句型公式与核心机制</th>
+                <th>典型拆解例句</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>句型一</strong></td>
+                <td>完全不及物动词 (Complete V<sub>i</sub>)</td>
+                <td>否</td>
+                <td>否</td>
+                <td><span class="formula">S + V<sub>i</sub></span><br>动作自身完整，不可直接接名词，需借介词衔接地点/目标（如 arrive at）。</td>
+                <td><em>The baby slept soundly all night.</em><br>[S] The baby + [V<sub>i</sub>] slept (+ 状语 soundly all night)</td>
+              </tr>
+              <tr>
+                <td><strong>句型二</strong></td>
+                <td>不完全不及物 / 连系动词</td>
+                <td>否</td>
+                <td><strong>是 (SC)</strong></td>
+                <td><span class="formula">S + V<sub>i</sub> + SC</span><br>动词本身含义不完整，如 <em>be, smell, feel, become</em>，主语与补语构成逻辑等号 <span class="formula">S = SC</span>。</td>
+                <td><em>The fresh bread smells delightful.</em><br>[S] bread = [SC] delightful</td>
+              </tr>
+              <tr>
+                <td><strong>句型三</strong></td>
+                <td>完全及物动词 (Complete V<sub>t</sub>)</td>
+                <td><strong>是 (1个)</strong></td>
+                <td>否</td>
+                <td><span class="formula">S + V<sub>t</sub> + O</span><br>Transitive 意为“传递”，动作传递给宾语（可为名词、动名词、不定式或名词从句）。</td>
+                <td><em>She admitted making a mistake.</em><br>[S] She + [V<sub>t</sub>] admitted + [O/动名词] making a mistake</td>
+              </tr>
+              <tr>
+                <td><strong>句型四</strong></td>
+                <td>双宾 / 授受动词 (Dative V<sub>t</sub>)</td>
+                <td><strong>是 (2个)</strong></td>
+                <td>否</td>
+                <td><span class="formula">S + V<sub>t</sub> + IO + DO</span><br>可改写为 <span class="formula">S+V<sub>t</sub>+DO+prep+IO</span>：单向传递用 <strong>to</strong> (give/send/pass/show/teach)；代劳受益用 <strong>for</strong> (buy/make/cook/prepare)。</td>
+                <td><em>My mother cooked us dinner.</em><br>→ <em>cooked dinner <strong>for</strong> us.</em></td>
+              </tr>
+              <tr>
+                <td><strong>句型五</strong></td>
+                <td>不完全及物动词</td>
+                <td><strong>是 (1个)</strong></td>
+                <td><strong>是 (OC)</strong></td>
+                <td><span class="formula">S + V<sub>t</sub> + O + OC</span><br>旋元佑绝杀：宾语与宾补之间隐含一个 <span class="formula">O is OC</span> 的简单句（使役 make/keep、认定 find/consider、感官 see/hear）。</td>
+                <td><em>We elected John president.</em><br>验证：<em>John is president.</em>（成立！）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">考场易错诊所：双宾语 (IO+DO) vs. 宾语+宾补 (O+OC)</h4>
+          <p>两者后面都有两个成分，考场极易混淆。判断唯一方法：<strong>在两个成分中间加 Be 动词，看是否构成合理的“等号简单句”</strong>！</p>
+          <ul>
+            <li><span class="tag-rule">双宾句型</span> <em>He called me an ambulance.</em>（他帮我叫了一辆救护车）→ 检验：<em>Me is an ambulance</em> 不成立（实体不相等 → <strong>IO + DO</strong>）。</li>
+            <li><span class="tag-rule">宾补句型</span> <em>He called me a genius.</em>（他称我为天才）→ 检验：<em>I am a genius</em> 成立（逻辑等号 <span class="formula">O = OC</span> → <strong>O + OC</strong>）。</li>
+            <li><span class="tag-err">误区提醒</span> 无论句子里有多少个介词短语或副词（时间、地点、方式、原因），划分五大句型时一律先划掉，<strong>状语不计入基本句型骨架</strong>。</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 01 -->
+        <div class="lab-panel" id="lab-01">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 01 · 句子骨架剥离器与 O=OC 验证台</h4>
+            <span class="status-tag">动手拆解</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab01Sample(0, this)">例句 A (S+V<sub>i</sub> 剥离状语)</button>
+            <button type="button" class="lab-tab" onclick="selectLab01Sample(1, this)">例句 B (S+V<sub>i</sub>+SC 感官连系)</button>
+            <button type="button" class="lab-tab" onclick="selectLab01Sample(2, this)">例句 C (S+V<sub>t</sub>+IO+DO 双宾)</button>
+            <button type="button" class="lab-tab" onclick="selectLab01Sample(3, this)">例句 D (S+V<sub>t</sub>+O+OC 宾补)</button>
+          </div>
+          <div class="lab-stage">
+            <div class="sentence-tokens" id="lab01-tokens"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-sm);">
+              <button type="button" class="button button--small" id="lab01-peel-btn" onclick="toggleLab01Peel()">剥离修饰语 / 还原核心骨架</button>
+              <span class="inline-notice" id="lab01-pattern-badge" style="margin:0;"></span>
+            </div>
+            <p id="lab01-explain" style="margin:0; font-size:0.9375rem;"></p>
+          </div>
+        </div>
+
+        <!-- Quiz 01 -->
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 01 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-01-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-01"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 02: PREPOSITIONS & SUBJECT-VERB AGREEMENT -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-02">
+        <div class="module-header">
+          <span class="step-badge">02</span>
+          <span class="status-tag">实体扩展与呼应</span>
+          <span class="status-tag status-tag--en">Ch.10–11 PrepP &amp; S-V Agreement</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-02', this)" id="master-btn-mod-02">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">介词维度网络与主谓一致铁律</h2>
+        <p class="module-summary">介词是把名词短语拉入句中的“语法黏合剂”；而在修饰语重重包围的长主语中，唯有剥离介词短语等干扰成分，才能精准锁定主语中心词并保持主谓一致。</p>
+
+        <h3 class="sub-heading" data-kind="rule">一、介词的本质、空间维度与词性变身（Ch.10）</h3>
+        <p>名词本身缺乏表明时空或因果的功能。<strong>介词（Pre + Position）</strong>与名词短语组合成介词短语（PrepP）后，原介词词性消失，整个短语脱胎换骨为两大修饰角色：</p>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>变身词性</th>
+                <th>修饰对象与位置</th>
+                <th>从句简化来源与例句</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>形容词性 (Adjectival PrepP)</strong></td>
+                <td>后置修饰名词/代词（回答 Which one?）</td>
+                <td>源自定语从句省去“关系代词 + Be”：<em>The book [which is] <strong>on the table</strong>...</em> / <em>The lady <strong>with blue eyes</strong> is an architect.</em></td>
+              </tr>
+              <tr>
+                <td><strong>副词性 (Adverbial PrepP)</strong></td>
+                <td>修饰动词、形容词或全句（Where / When / How）</td>
+                <td><em>We met <strong>at the subway station</strong> <strong>after work</strong>.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-grid" data-kind="compare">
+          <div class="inset">
+            <h4 class="mini-heading" style="margin-top:0;">DK × 旋元佑：点、线、面、体维度模型</h4>
+            <ul>
+              <li><strong>0D 点 (at)</strong>：视为无体积的坐标点或精准时刻（<em>at the station, at 5:00 PM</em>）。</li>
+              <li><strong>1D/2D 线与面 (on / along)</strong>：平面接触或具体日期（<em>on the desk, on Friday</em>）。</li>
+              <li><strong>3D 立体空间 (in)</strong>：封闭三维容器或大跨度时间（<em>in the room, in 2026</em>）。</li>
+            </ul>
+          </div>
+          <div class="inset">
+            <h4 class="mini-heading" style="margin-top:0;">高频固定搭配矩阵（不可随意替换介词）</h4>
+            <ul>
+              <li><strong>形容词 + 介词</strong>：<em>be responsible <strong>for</strong></em>（负责）、<em>be capable <strong>of</strong> + V-ing</em>（有能力）、<em>be interested <strong>in</strong></em></li>
+              <li><strong>动词 + 介词</strong>：<em>depend/rely <strong>on</strong></em>、<em>consist <strong>of</strong></em>（由……组成，<strong>无被动</strong>）、<em>prevent A <strong>from</strong> + V-ing</em></li>
+              <li><strong>复合介词</strong>：<em><strong>in spite of / despite</strong></em>（尽管，<strong>despite 严禁加 of</strong>）、<em>on behalf <strong>of</strong></em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">介词易混淆对立诊所：besides / except / except for 与 by / until</h4>
+          <ul>
+            <li><span class="tag-rule">besides</span> <strong>包含累加</strong>（除……之外还有）：<em>Besides English, she speaks fluent French.</em>（后句常见 <em>also</em>）。</li>
+            <li><span class="tag-rule">except</span> <strong>同类排除</strong>（除……之外不算）：<em>Everyone attended except John.</em></li>
+            <li><span class="tag-rule">except for</span> <strong>整体与局部修正</strong>（整体好，唯独局部瑕疵）：<em>The essay is excellent except for a few spelling mistakes.</em></li>
+            <li><span class="tag-rule">by vs. until</span> <strong>by</strong> 接截止点，配一次性完成动作（<em>submitted by 5:00 PM</em>）；<strong>until</strong> 配持续性动作/状态（<em>remain on-site until Saturday</em>）。</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">二、主谓一致三大原则与“中心词剥离术”（Ch.11）</h3>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>核心原则</th>
+                <th>旋元佑 × DK 判定规则</th>
+                <th>经典例句与重点提示</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 语法一致</strong></td>
+                <td>剥离主语和动词之间的介词短语、伴随短语（<em>with, along with, as well as</em>）、定语从句，精准锁定中心词（Head Noun）。</td>
+                <td><em>The quality [of these products, along with their designs,] <strong>has</strong> attracted buyers.</em>（中心词为单数 <em>quality</em>）</td>
+              </tr>
+              <tr>
+                <td><strong>② 意义一致</strong></td>
+                <td>集合名词（<em>team, committee, family</em>）作<strong>整体</strong>用单数，指<strong>成员个体</strong>用复数；时间/距离/金额/重量作整体概念用单数。</td>
+                <td><em>The team <strong>is</strong> winning.</em> vs. <em>The committee <strong>are</strong> negotiating among themselves.</em><br><em>Ten miles <strong>is</strong> a long distance.</em></td>
+              </tr>
+              <tr>
+                <td><strong>③ 就近原则</strong></td>
+                <td><span class="formula">either A or B</span> / <span class="formula">neither A nor B</span> / <span class="formula">not only A but also B</span> / <span class="formula">not A but B</span> / <span class="formula">There be A and B</span>，动词听紧邻主语。</td>
+                <td><em>Neither the manager nor the employees <strong>were</strong> aware.</em><br><em>There <strong>is</strong> a sofa and two chairs.</em></td>
+              </tr>
+              <tr>
+                <td><strong>④ of 分数/数量法则</strong></td>
+                <td><span class="formula">most / half / % + of + N</span> 由 <strong>of 后名词</strong>决定单复数；<span class="formula">a number of</span>（许多，= many）用<strong>复数</strong>，<span class="formula">the number of</span>（……的数量）用<strong>单数</strong>。</td>
+                <td><em>Two-thirds of the apples <strong>are</strong> rotten.</em><br><em>A number of students <strong>have</strong> passed.</em> vs. <em>The number of students <strong>is</strong> 500.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">考场主谓一致四大高危病历</h4>
+          <ul>
+            <li><span class="tag-err">误判伴随短语</span> <em>The director as well as his assistants are attending.</em> → <span class="tag-ok">更正</span> <em>as well as...</em> 是介词短语，中心词是 <em>The director</em>，动词用 <strong>is</strong>。</li>
+            <li><span class="tag-err">the number of 误复数</span> <em>The number of tourists have increased.</em> → <span class="tag-ok">更正</span> 中心词为 <em>number</em>（数量），必须用 <strong>has</strong>。</li>
+            <li><span class="tag-err">every 并列误复数</span> <em>Every boy and every girl are given a gift.</em> → <span class="tag-ok">更正</span> <em>every N and every N</em> 或 <em>many a N</em> 强制用单数 <strong>is</strong>。</li>
+            <li><span class="tag-err">倒装后置主语盲区</span> <em>Between the two hills lie a small village.</em> → <span class="tag-ok">更正</span> 地点介词短语置首引发倒装，真实主语是单数 <em>a small village</em>，动词用 <strong>lies</strong>。</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 02 -->
+        <div class="lab-panel" id="lab-02">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 02 · 主谓一致干扰语剥离器</h4>
+            <span class="status-tag">锁定中心词</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab02Sample(0, this)">伴随介词陷阱 (along with)</button>
+            <button type="button" class="lab-tab" onclick="selectLab02Sample(1, this)">The number of 陷阱</button>
+            <button type="button" class="lab-tab" onclick="selectLab02Sample(2, this)">就近原则 (Neither... nor)</button>
+            <button type="button" class="lab-tab" onclick="selectLab02Sample(3, this)">地点倒装后置主语</button>
+          </div>
+          <div class="lab-stage">
+            <div class="sentence-tokens" id="lab02-tokens"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-sm);">
+              <button type="button" class="button button--small" id="lab02-strip-btn" onclick="toggleLab02Strip()">剥离干扰成分并锁定真实主语</button>
+            </div>
+            <p id="lab02-explain" style="margin:0; font-size:0.9375rem;"></p>
+          </div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 02 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-02-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-02"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 03: VERB TENSES & ASPECTS -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-03">
+        <div class="module-header">
+          <span class="step-badge">03</span>
+          <span class="status-tag">时间坐标</span>
+          <span class="status-tag status-tag--en">Ch.3 12 Verb Tenses</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-03', this)" id="master-btn-mod-03">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">动词时态：3 时间 × 4 状态的二维坐标系统</h2>
+        <p class="module-summary">英语 12 种时态并非孤立的死记公式，而是“时间轴（过去/现在/未来）× 状态轴（简单/进行/完成/完成进行）”的精准交叉；复合动词中，助动词标时间，分词标状态。</p>
+
+        <div class="inset" data-kind="rule">
+          <h3 class="sub-heading" style="margin-top:0;">旋元佑绝杀：复合动词职能分工铁律 (Auxiliary Split Law)</h3>
+          <p style="margin-bottom:var(--space-xs);">面对任何长串复合动词，记住一句话：<strong>前面的助动词只管“时间”，后面的分词形态只管“状态”</strong>。</p>
+          <p style="margin-bottom:0;">例如 <span class="formula">will have been working</span> = <strong>will</strong>（未来时间） + <strong>have been</strong>（完成状态） + <strong>working</strong>（进行状态） → <strong>将来完成进行时</strong>。</p>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">四大状态核心机制与 DK 状态动词限制</h3>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>状态轴 (Aspect)</th>
+                <th>认知本质与语法功能</th>
+                <th>关键规则与 Master 例句</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 简单式 (Simple)</strong></td>
+                <td>陈述常态、客观真理或封闭的独立事实，不强调过程切片。</td>
+                <td><em>The Earth <strong>revolves</strong> around the Sun.</em>（永恒真理）<br><em>Shakespeare <strong>wrote</strong> Hamlet in the early 17th century.</em>（历史已故人物动作，与现在彻底切割）</td>
+              </tr>
+              <tr>
+                <td><strong>② 进行式 (Progressive)</strong></td>
+                <td>如同相机快门，捕捉特定参考时刻“正在进行”的动态切片（<span class="formula">be + V-ing</span>）。</td>
+                <td><em>I <strong>will be sleeping</strong> at 11 PM tonight.</em><br><strong>DK 禁忌</strong>：表达稳定认知、心理、归属的<strong>状态动词 (State Verbs)</strong> 如 <em>know, believe, love, belong, possess, consist</em> <strong>严禁使用进行时</strong>！</td>
+              </tr>
+              <tr>
+                <td><strong>③ 完成式 (Perfect)</strong></td>
+                <td>必然在“起点”与“截止参考点 t”之间拉一条时间线，强调延续、积累或对 t 时刻的影响（<span class="formula">have + p.p.</span>）。</td>
+                <td><strong>现在完成</strong>：拉线截止到 NOW（<em>has lived here for 5 years</em>）。<br><strong>过去完成</strong>：拉线截止到过去参考点 t<sub>2</sub>（<em>The train <strong>had left</strong> before I <strong>arrived</strong>.</em>）。</td>
+              </tr>
+              <tr>
+                <td><strong>④ 完成进行式</strong></td>
+                <td>从起点拉线至参考点 t，强调动作“持续进行且未曾中断”（<span class="formula">have + been + V-ing</span>）。</td>
+                <td><em>She <strong>has been studying</strong> English for three hours straight.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">考场时态四大高频病历诊所</h4>
+          <ul>
+            <li><span class="tag-err">过去完成式孤立病</span> <em>He had left school in 2018.</em> → 无过去参考点 t<sub>2</sub> 严禁孤立使用 <em>had + p.p.</em>！应改为一般过去时 <strong>left</strong>。</li>
+            <li><span class="tag-err">时间/条件从句滥用 will</span> <em>If it will rain tomorrow, I will stay home.</em> → 在 <em>if, when, as soon as, before</em> 从句中必须遵循<strong>主将从现</strong>铁律，改为 <strong>rains</strong>。</li>
+            <li><span class="tag-err">状态动词误用进行时</span> <em>I am knowing the answer.</em> → <em>know</em> 无动态起止切片，必须用一般时 <strong>know</strong>。</li>
+            <li><span class="tag-err">历史过往事件误用完成时</span> <em>Shakespeare has written Hamlet.</em> → 莎士比亚已逝世，动作无法延伸至 NOW，必须用过去时 <strong>wrote</strong>。</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 03: 3x4 Tense Matrix -->
+        <div class="lab-panel" id="lab-03">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 03 · 12 时态二维坐标探测矩阵</h4>
+            <span class="status-tag">点击任意格子查看助动词拆解</span>
+          </div>
+          <div class="tense-matrix" id="lab03-matrix"></div>
+          <div class="lab-stage" id="lab03-detail"></div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 03 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-03-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-03"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 04: NON-FINITE VERBS (INFINITIVE, GERUND, PARTICIPLE) -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-04">
+        <div class="module-header">
+          <span class="step-badge">04</span>
+          <span class="status-tag">动词变形体系</span>
+          <span class="status-tag status-tag--en">Ch.4–6 Non-finite Verbs</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-04', this)" id="master-btn-mod-04">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">非谓语动词三剑客：不定式、动名词与分词</h2>
+        <p class="module-summary">一句话只能有一个限定谓语动词。当需要把其他动词塞进句中充当名词（主/宾/表）或修饰语（定/状/补）时，就必须将动词脱去时态枷锁，转化为不定式、动名词或分词。</p>
+
+        <h3 class="sub-heading" data-kind="compare">一、认知分水岭：不定式 (to + V) vs. 动名词 (V-ing)</h3>
+        <div class="table-wrap" data-kind="compare">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>不定式短语 (to + V)</th>
+                <th>动名词 (Gerund, V-ing)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>旋元佑底层哲学</strong></td>
+                <td>源自介词 <em>to</em>（指向目标），代表<strong>未竟动作、未来趋势、企图与特定一次</strong>。</td>
+                <td>包装成名词的动词，代表<strong>既成事实、过去经验、实际发生或抽象习惯</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>从句简化来源</strong></td>
+                <td>简化自含 <em>will / should / can</em> 的未竟意图从句。</td>
+                <td>简化自陈述客观事实或进行状态的从句。</td>
+              </tr>
+              <tr>
+                <td><strong>双轨动词语义对照</strong></td>
+                <td><em>remember to do</em>（记得去做，未做）<br><em>stop to smoke</em>（停下手中事去抽烟）<br><em>try to lift</em>（努力试图举起）<br><em>mean to hurt</em>（打算伤害）</td>
+                <td><em>remember doing</em>（记得做过，已做）<br><em>stop smoking</em>（停止抽烟这个习惯）<br><em>try adding salt</em>（试着加盐看看效果）<br><em>mean working hard</em>（意味着努力）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">二、不定式三大功能、裸不定式与否定/完成形态（Ch.4）</h3>
+        <ul>
+          <li><strong>三大句法功能</strong>：作名词（<span class="formula">S / O / C</span>，长主语用形式主语 <em>It is essential to...</em>）、作后置定语（<em>plans to overhaul...</em>；<strong>修饰名词且动词不及物时必须保留末尾介词</strong>，如 <em>a piece of paper to write <strong>on</strong></em>）、作状语（<em>so as not to</em> 否定目的；<em>only to arrive</em> 意外遗憾结果）。</li>
+          <li><strong>裸不定式 (Bare Infinitive) 心理零距离解密</strong>：使役动词 <span class="formula">make / let / have</span> 施加直接强迫，无指向距离故省略 <em>to</em>；但<strong>转为被动语态时强迫感消失，必须还原 <em>to</em></strong>（<em>The manager was made <strong>to</strong> resign.</em>）。</li>
+          <li><strong>感官动词后三态</strong>：<span class="formula">see / hear / watch + O + do</span>（全过程事实）vs. <span class="formula">doing</span>（现场瞬间动态切片）vs. <span class="formula">done</span>（被动完成关系）。</li>
+          <li><strong>否定与完成态</strong>：否定词永远放在 <em>to</em> 正前方（<span class="formula">not to do</span>）；不定式动作先于主句发生用完成式（<em>He claims <strong>to have seen</strong> a UFO last night.</em>）。</li>
+        </ul>
+
+        <h3 class="sub-heading" data-kind="rule">三、动名词句法特征、逻辑主语与必背动词（Ch.5）</h3>
+        <ul>
+          <li><strong>句法铁律</strong>：动名词短语作主语时表示抽象活动，谓语动词<strong>必用单数</strong>（<em>Mastering a language <strong>requires</strong> persistence.</em>）；有一般被动（<em>being done</em>）、主动完成（<em>having done</em>）和被动完成（<em>having been done</em>）形态。</li>
+          <li><strong>逻辑主语</strong>：从句主语与主句不同时，正式书面语优先用<strong>所有格 + V-ing</strong>（<em>insisted on <strong>his</strong> paying the bill</em>），口语可用宾格（<em>him paying</em>）。</li>
+          <li><strong>只能接 V-ing 的高频动词</strong>：<em>avoid, admit, consider, delay/postpone, deny, enjoy, escape, finish, imagine, mind, miss, practice, risk, suggest</em>。</li>
+        </ul>
+
+        <div class="inset--warning" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--warning); margin-top:0;">必背高频陷阱：看似不定式、实为介词的 to 短语（后必接 V-ing！）</h4>
+          <p style="margin-bottom:0;">
+            <strong>1.</strong> <em>be / get used to doing</em>（习惯于） ·
+            <strong>2.</strong> <em>look forward to doing</em>（盼望） ·
+            <strong>3.</strong> <em>object to / be opposed to doing</em>（反对） ·
+            <strong>4.</strong> <em>devote oneself to / be dedicated to doing</em>（致力于） ·
+            <strong>5.</strong> <em>when it comes to doing</em>（当谈到……时）
+          </p>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">四、分词的本质与逻辑主语铁律（Ch.6）</h3>
+        <p><strong>分词（Participle）的本质就是“动词变身而来的形容词”</strong>。判定用现在分词 <span class="formula">V-ing</span> 还是过去分词 <span class="formula">p.p.</span> 的唯一铁律是找准<strong>逻辑主语</strong>：</p>
+        <ul>
+          <li><span class="tag-rule">主动 / 进行</span> 逻辑主语是动作发出者 → <strong>V-ing</strong>（<em>the falling leaves</em> 正在飘落的树叶；<em>the boy running</em>）。</li>
+          <li><span class="tag-rule">被动 / 完成</span> 逻辑主语是动作承受者 → <strong>p.p.</strong>（<em>the fallen leaves</em> 落满地面的残叶；<em>the car repaired by him</em>；宾补 <em>found the students engaged in a debate</em>）。</li>
+          <li><span class="tag-rule">先于主句</span> 分词动作明确发生在主句之前 → <strong>Having + p.p.</strong>（<em>Having finished work, he left.</em>）。</li>
+        </ul>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">考场头号杀手：垂悬分词陷阱 (Dangling Participles)</h4>
+          <p>分词短语置于句首作状语时，其逻辑主语必须与主句主语 <strong>100% 绝对一致</strong>！</p>
+          <p style="margin-bottom:0;"><span class="tag-err">错句</span> <em>Walking down the street, a dog bit him.</em>（逻辑成了“狗在逛街”！）<br>
+          <span class="tag-ok">修正</span> <em>Walking down the street, <strong>he</strong> was bitten by a dog.</em>（或还原从句 <em>While he was walking...</em>）</p>
+        </div>
+
+        <!-- Interactive Lab 04 -->
+        <div class="lab-panel" id="lab-04">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 04 · 非谓语形态与语义分岔检测</h4>
+            <span class="status-tag">语义对照</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab04Mode('stop', this)">stop to V vs V-ing</button>
+            <button type="button" class="lab-tab" onclick="selectLab04Mode('remember', this)">remember to V vs V-ing</button>
+            <button type="button" class="lab-tab" onclick="selectLab04Mode('try', this)">try to V vs V-ing</button>
+            <button type="button" class="lab-tab" onclick="selectLab04Mode('see', this)">感官 see + do/doing/done</button>
+          </div>
+          <div class="lab-stage" id="lab04-stage"></div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 04 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-04-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-04"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 05: MODIFIERS (ADJECTIVES & ADVERBS) -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-05">
+        <div class="module-header">
+          <span class="step-badge">05</span>
+          <span class="status-tag">精准修饰</span>
+          <span class="status-tag status-tag--en">Ch.7–8 Adjectives &amp; Adverbs</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-05', this)" id="master-btn-mod-05">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">形容词排序、比较逻辑与副词位置法则</h2>
+        <p class="module-summary">修饰语遵循严格的分工自治铁律：“名词归形容词修饰，非名词（动词、形容词、副词、介词短语与全句）统统归副词修饰。”</p>
+
+        <h3 class="sub-heading" data-kind="rule">一、形容词位置法则、OSASCOMP 排序与拉丁比较（Ch.7）</h3>
+        <ul>
+          <li><strong>两种功能</strong>：在 NP 内部作前置定语（<em>a wealthy merchant</em>），或在句法补语位置作 SC / OC（<em>The water is cold</em>）。注意区分<strong>可分级形容词</strong>（<em>very hot</em>）与<strong>绝对/不可分级形容词</strong>（<em>dead, unique, frozen, impossible</em>）。</li>
+          <li><strong>前置 vs. 后置铁律</strong>：单字形容词修饰普通名词前置；但修饰<strong>不定代词</strong>（<em>something unusual, nothing important</em>）或形容词自身带有介词扩展短语（<em>a box full of tools, a student capable of winning</em>）时，<strong>必须后置</strong>。</li>
+          <li><strong>复合形容词 4 大结构</strong>：<span class="formula">N + V-ing</span>（<em>a decision-making process</em>）、<span class="formula">N + p.p.</span>（<em>a snow-covered mountain</em>）、<span class="formula">Adj/Num + N-ed</span>（<em>a fair-haired girl</em>）、<span class="formula">Num + 单数名词</span>（<em>a 30-minute lecture</em>，<strong>连字符内名词绝不加 s</strong>）。</li>
+        </ul>
+
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>DK OSASCOMP 排序口诀</th>
+                <th>类别含义</th>
+                <th>典型词汇示例</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>D</strong> · Determiner</td><td>限定词</td><td><em>a, the, my, this, several</em></td></tr>
+              <tr><td><strong>O</strong> · Opinion</td><td>主观评价（最先放）</td><td><em>beautiful, wonderful, delicious</em></td></tr>
+              <tr><td><strong>S</strong> · Size</td><td>尺寸大小</td><td><em>big, small, huge, tiny</em></td></tr>
+              <tr><td><strong>A</strong> · Age</td><td>年龄新旧</td><td><em>old, young, ancient, new</em></td></tr>
+              <tr><td><strong>S</strong> · Shape</td><td>几何形状</td><td><em>round, square, flat, oval</em></td></tr>
+              <tr><td><strong>C</strong> · Color</td><td>颜色属性</td><td><em>red, blue, dark, pale</em></td></tr>
+              <tr><td><strong>O</strong> · Origin</td><td>来源产地国籍</td><td><em>Chinese, Italian, French</em></td></tr>
+              <tr><td><strong>M</strong> · Material</td><td>材质质地</td><td><em>wooden, silk, golden, plastic</em></td></tr>
+              <tr><td><strong>P</strong> · Purpose</td><td>用途功能（最贴近名词）</td><td><em>sleeping (bag), writing (desk)</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">二、副词五大分类、位置铁律与同源双重副词（Ch.8）</h3>
+        <ul>
+          <li><strong>句尾 MPT 排序铁律</strong>：方式副词（Manner） → 地点副词（Place） → 时间副词（Time）。</li>
+          <li><strong>句中位置“Be 后、助后、实前”</strong>：<em>She <strong>is always</strong> punctual.</em> / <em>They <strong>have never visited</strong> China.</em> / <em>He <strong>usually starts</strong> work at 8 AM.</em></li>
+        </ul>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">修饰语考场四大高频误区</h4>
+          <ul>
+            <li><span class="tag-err">拉丁比较词误用 than</span> <em>The new software is superior than the old one.</em> → <span class="tag-ok">更正</span> <em>superior, inferior, senior, junior</em> 固定搭配介词 <strong>to</strong>！</li>
+            <li><span class="tag-err">动宾隔离大忌</span> <em>He reads carefully the report.</em> → <span class="tag-ok">更正</span> 方式副词绝不能插入及物动词与宾语之间！放宾语后（<em>reads the report carefully</em>）或动词前（<em>carefully reads</em>）。</li>
+            <li><span class="tag-err">同源副词语义错配</span> <strong>hard</strong>（努力地）vs <strong>hardly</strong>（几乎不，自带否定）；<strong>late</strong>（晚到）vs <strong>lately</strong>（最近）；<strong>high</strong>（具体高度）vs <strong>highly</strong>（高度地/极度）；<strong>wide</strong>（空间大开）vs <strong>widely</strong>（广泛地）。</li>
+            <li><span class="tag-err">双重否定崩溃</span> <em>hardly, barely, scarcely, seldom, never</em> 本身已含否定，句中严禁再用 <em>not</em>！</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 05 -->
+        <div class="lab-panel" id="lab-05">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 05 · DK 形容词 OSASCOMP 排序拆解器</h4>
+            <span class="status-tag">层层递进</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab05Preset(0, this)">组合 A：古董书桌</button>
+            <button type="button" class="lab-tab" onclick="selectLab05Preset(1, this)">组合 B：复古睡袋</button>
+            <button type="button" class="lab-tab" onclick="selectLab05Preset(2, this)">组合 C：意大利丝巾</button>
+          </div>
+          <div class="lab-stage" id="lab05-stage"></div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 05 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-05-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-05"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 06: SUBJUNCTIVE MOOD -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-06">
+        <div class="module-header">
+          <span class="step-badge">06</span>
+          <span class="status-tag">心理距离</span>
+          <span class="status-tag status-tag--en">Ch.9 Subjunctive Mood</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-06', this)" id="master-btn-mod-06">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">虚拟语气与“时间退格原理”</h2>
+        <p class="module-summary">过去时态在英语中不仅代表时间过去，更象征“与现实事实的心理距离”。表达与事实相反的假想时，动词形态强制往回退一个时态格。</p>
+
+        <div class="inset" data-kind="rule">
+          <h3 class="sub-heading" style="margin-top:0;">旋元佑破局绝杀：Time Backshift（时间退格原理）</h3>
+          <p style="margin-bottom:0;">三大语气为<strong>直陈语气</strong>（客观事实）、<strong>祈使语气</strong>（命令请求）与<strong>虚拟语气</strong>（非现实假想/主观意志）。只要想表达“非真实、不可能、与事实相反”，就将动词往过去退格：<strong>与现在/将来相反退一步（用过去式）</strong>；<strong>与过去相反退两步（用过去完成式）</strong>。</p>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">条件句两大阵营与四类坐标公式</h3>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>条件句类型</th>
+                <th>现实可能性</th>
+                <th>条件从句 (If-Clause)</th>
+                <th>主句 (Main Clause)</th>
+                <th>经典例句</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>直陈条件句</strong></td>
+                <td>现实可能发生</td>
+                <td>一般现在时 (<span class="formula">V / V-s</span>)</td>
+                <td><span class="formula">will / can / may + V</span></td>
+                <td><em>If it <strong>rains</strong> tomorrow, I <strong>will stay</strong> home.</em></td>
+              </tr>
+              <tr>
+                <td><strong>与现在相反虚拟</strong></td>
+                <td>完全与当下事实相反</td>
+                <td>过去时 (<span class="formula">V-ed / were</span>，Be 一律用 were)</td>
+                <td><span class="formula">would / could / should / might + V</span></td>
+                <td><em>If I <strong>were</strong> you, I <strong>would accept</strong> it.</em></td>
+              </tr>
+              <tr>
+                <td><strong>与过去相反虚拟</strong></td>
+                <td>试图重写已发生的过去</td>
+                <td>过去完成时 (<span class="formula">had + p.p.</span>)</td>
+                <td><span class="formula">would / could / should / might + have + p.p.</span></td>
+                <td><em>If he <strong>had seen</strong> the sign, he <strong>would have avoided</strong> the crash.</em></td>
+              </tr>
+              <tr>
+                <td><strong>与将来相反虚拟</strong></td>
+                <td>极低概率 / 纯假想未来</td>
+                <td>① 过去时 (<span class="formula">V-ed</span>)<br>② <span class="formula">should + V</span><br>③ <span class="formula">were to + V</span></td>
+                <td><span class="formula">would / could / should / might + V</span></td>
+                <td><em>If the sun <strong>were to rise</strong> in the west, I <strong>would change</strong> my mind.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">If 省略倒装与高频特殊虚拟句型矩阵</h3>
+        <div class="split-grid" data-kind="rule">
+          <div class="inset">
+            <h4 class="mini-heading" style="margin-top:0;">If 省略与部分倒装</h4>
+            <p>只有当条件从句中含有 <strong>were</strong>、<strong>had（过去完成时助动词）</strong> 或 <strong>should</strong> 时，才能删除 <em>If</em> 并把该词提至主语前：</p>
+            <ul style="margin-bottom:0;">
+              <li><em>If I were you</em> → <em><strong>Were I</strong> you...</em></li>
+              <li><em>If he had known</em> → <em><strong>Had he</strong> known...</em></li>
+              <li><em>If it should rain</em> → <em><strong>Should it</strong> rain...</em></li>
+            </ul>
+          </div>
+          <div class="inset">
+            <h4 class="mini-heading" style="margin-top:0;">意志动词从句（Mandatory Subjunctive）</h4>
+            <p>主句出现表达命令、建议、要求的意志动词（<strong>demand, suggest, require, insist, order, recommend</strong>）引导 <em>that</em> 从句时，从句谓语一律用 <span class="formula">(should) + V原形</span>：</p>
+            <p style="margin-bottom:0;"><em>The committee insisted that the report <strong>(should) be submitted</strong> immediately.</em>（<strong>不受主句过去时影响！</strong>）</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>特殊虚拟句型</th>
+                <th>退格逻辑与语法公式</th>
+                <th>典型例句</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>wish + 从句</strong></td>
+                <td>现在相反用过去式 (<span class="formula">V-ed / were</span>)；过去相反用 <span class="formula">had + p.p.</span>；将来相反用 <span class="formula">would/could + V</span>。</td>
+                <td><em>I wish I <strong>had studied</strong> medicine when I was young.</em></td>
+              </tr>
+              <tr>
+                <td><strong>would rather + 从句</strong></td>
+                <td>针对现在/将来用过去式 (<span class="formula">V-ed</span>)；针对过去用 <span class="formula">had + p.p.</span>。</td>
+                <td><em>I would rather you <strong>left</strong> the room now.</em></td>
+              </tr>
+              <tr>
+                <td><strong>It is (high) time that...</strong></td>
+                <td>暗示已经拖延，从句用<strong>过去式 (<span class="formula">V-ed</span>)</strong> 或 <strong><span class="formula">should + V原形</span>（should 不可省略）</strong>。</td>
+                <td><em>It is high time that we <strong>took</strong> effective measures.</em></td>
+              </tr>
+              <tr>
+                <td><strong>as if / as though</strong></td>
+                <td>假想语气：与现在相反用过去式，与过去相反用 <span class="formula">had + p.p.</span>。</td>
+                <td><em>He talks as if he <strong>knew</strong> everything.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">考场绝杀陷阱：实义动词 had 严禁倒装！</h4>
+          <p style="margin-bottom:0;"><span class="tag-err">错句</span> <em>Had I time, I would go with you.</em>（此处 <em>had</em> 是“拥有”的实义动词，不是 <span class="formula">had + p.p.</span> 助动词，绝对不能省略 If 倒装！）<br>
+          <span class="tag-ok">正句</span> <em>If I had time, I would go with you.</em> 或 <em>Were I to have time, I would go with you.</em></p>
+        </div>
+
+        <!-- Interactive Lab 06 -->
+        <div class="lab-panel" id="lab-06">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 06 · 虚拟语气“时间退格”标尺</h4>
+            <span class="status-tag">时态退格观察</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab06Mode(0, this)">0 退格：现实条件</button>
+            <button type="button" class="lab-tab" onclick="selectLab06Mode(1, this)">退格 1 步：与现在相反</button>
+            <button type="button" class="lab-tab" onclick="selectLab06Mode(2, this)">退格 2 步：与过去相反</button>
+            <button type="button" class="lab-tab" onclick="selectLab06Mode(3, this)">高阶形态：If 省略倒装</button>
+          </div>
+          <div class="lab-stage" id="lab06-stage"></div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 06 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-06-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-06"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 07: CLAUSES & COORDINATION -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-07">
+        <div class="module-header">
+          <span class="step-badge">07</span>
+          <span class="status-tag">复合句构建</span>
+          <span class="status-tag status-tag--en">Ch.12–15 Clauses &amp; Parallelism</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-07', this)" id="master-btn-mod-07">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">三大从句（名词/定语/状语）与对等平行结构</h2>
+        <p class="module-summary">从属连接词把完整句子“打包装箱”，使其降级充当大句子的名词（主/宾/表/同位）、形容词（定语）或副词（状语）；而对等连接词则像天平一样要求左右结构 100% 对称。</p>
+
+        <h3 class="sub-heading" data-kind="rule">一、名词性从句：三类前身句型演变（Ch.12）</h3>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>原始句子类型</th>
+                <th>引导词</th>
+                <th>语义与从句语序</th>
+                <th>典型例句（充当 S / O / C / App）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 确定陈述句</strong></td>
+                <td><span class="formula">that</span></td>
+                <td>无实义（仅作连接标志）；完整陈述语序。</td>
+                <td><em><strong>That</strong> the economy is transforming is evident.</em>（句首作主语，that 不可省）</td>
+              </tr>
+              <tr>
+                <td><strong>2. 一般疑问句</strong></td>
+                <td><span class="formula">whether / if</span></td>
+                <td>意为“是否”；<strong>恢复陈述语序</strong>。</td>
+                <td><em><strong>Whether</strong> AI will surpass humans depends on regulation.</em>（句首/介词后禁用 if）</td>
+              </tr>
+              <tr>
+                <td><strong>3. 特殊疑问句</strong></td>
+                <td><span class="formula">wh- 疑问词</span></td>
+                <td>保留疑问词实义与成分；<strong>剔除 do/did/does 倒装，恢复陈述语序</strong>。</td>
+                <td><em>The teacher was impressed by <strong>how thoroughly</strong> they prepared.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">名词性从句四大高频诊所</h4>
+          <ul>
+            <li><span class="tag-err">误用疑问语序</span> <em>I don't know where has he gone.</em> → <span class="tag-ok">更正</span> <em>where <strong>he has gone</strong>.</em></li>
+            <li><span class="tag-err">句首/介后误用 if</span> <em>If he will come is unknown.</em> → <span class="tag-ok">更正</span> 句首作主语或紧跟介词后表达“是否”，必须用 <strong>Whether</strong>。</li>
+            <li><span class="tag-err">介词后直接接 that</span> <em>She was disappointed at that he didn't come.</em> → <span class="tag-ok">更正</span> 介词后严禁直接接 <em>that</em> 从句，须用 <strong>the fact that</strong> 缓冲。</li>
+            <li><span class="tag-rule">同位完整 vs 定语缺</span> 抽象名词（如 <em>proposal, news, fact</em>）后接从句：内部成分完全完整用连词 <strong>that</strong>（同位语从句）；内部缺主语或宾语用关系代词 <strong>that/which</strong>（定语从句）。</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">二、形容词性（定语）从句与 that 三大绝对禁忌（Ch.13）</h3>
+        <ul>
+          <li><strong>缺主缺宾用代词，成分齐全用副词</strong>：从句缺 S/O 选 <span class="formula">which / that / who / whom</span>；不缺 S/O 选关系副词 <span class="formula">where / when / why</span>（或 <span class="formula">prep + which</span>，如 <em>The project <strong>on which</strong> we are working</em>）。</li>
+          <li><strong>which 高阶用法</strong>：在非限定性定语从句（逗号后）中，<em>which</em> 可直接指代前面整个主句所表达的整件事。</li>
+          <li><strong>考场红线 · that 的三大绝对禁忌</strong>：① 逗号后面（非限定性定语从句）严禁使用 <em>that</em>；② 介词正后方（<em>with which</em>）严禁使用 <em>that</em>；③ 非限定性从句的关系词绝对不能省略！</li>
+          <li><strong>剔除多余代词</strong>：❌ <em>The book I bought <strong>it</strong> yesterday...</em>（关系代词已充当宾语，必须彻底删除 <em>it/them</em>）。</li>
+        </ul>
+
+        <h3 class="sub-heading" data-kind="rule">三、副词性（状语）从句与三类连接词界限（Ch.14）</h3>
+        <div class="split-grid" data-kind="compare">
+          <div class="inset">
+            <h4 class="mini-heading" style="margin-top:0;">三类易混连接词选词决策</h4>
+            <ul style="margin-bottom:0;">
+              <li><strong>从属连词</strong>（<em>because, although, whereas, if</em>）：后接<strong>完整句子 S+V</strong>，紧贴主句不用分号。</li>
+              <li><strong>介词/介词短语</strong>（<em>because of, due to, despite, in spite of</em>）：后接<strong>名词短语 NP 或 V-ing</strong>，无谓语动词。</li>
+              <li><strong>连接副词</strong>（<em>however, therefore, nevertheless</em>）：无语法黏合力，连接独立句子时前方必须用<strong>句号（.）或分号（;）</strong>断开。</li>
+            </ul>
+          </div>
+          <div class="inset--error">
+            <h4 class="mini-heading" style="color:var(--error); margin-top:0;">状语从句三大铁律</h4>
+            <ul style="margin-bottom:0;">
+              <li><strong>双重连词互斥</strong>：❌ <em>Although he worked hard, but he failed.</em>（<em>although/but</em>、<em>because/so</em> 二者只能留其一）。</li>
+              <li><strong>时间/条件主将从现</strong>：❌ <em>If it will rain...</em> → 从句强制用一般现在时。</li>
+              <li><strong>连接副词逗号切句崩溃</strong>：❌ <em>He studied hard, however, he failed.</em> → 必须改为 <em>...hard<strong>;</strong> however, he failed.</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">四、对等连接词 (FANBOYS) 与平行对称法则（Ch.15）</h3>
+        <ul>
+          <li><strong>FANBOYS 七大对等连词</strong>：<em>For</em>（补充推论）、<em>And</em>（并列递进）、<em>Nor</em>（也不，引导后句<strong>必倒装</strong>：<em>nor can he ride...</em>）、<em>But</em>（对比）、<em>Or</em>（选择/否则）、<em>Yet</em>（强烈转折）、<em>So</em>（结果）。</li>
+          <li><strong>关联连接词与主谓一致</strong>：<span class="formula">both A and B</span> 必用复数；<span class="formula">either A or B</span> / <span class="formula">neither A nor B</span> / <span class="formula">not only A but also B</span> 适用<strong>就近原则</strong>；<strong>Not only 置于句首时，前句强制部分倒装</strong>（<em>Not only <strong>did he study</strong>, but he also passed.</em>）。</li>
+          <li><strong>语法与逻辑双重对称</strong>：不可混搭非谓语（❌ <em>hiking, swimming, and to ride</em> → ✅ <em>riding</em>）；关联连词位置须对称（❌ <em>not only is talented but also hard-working</em> → ✅ <em>is not only talented but also hard-working</em>）；比较对象必同类（❌ <em>The population of Tokyo is larger than London.</em> → ✅ <em>...than <strong>that of</strong> London.</em>）。</li>
+        </ul>
+
+        <!-- Interactive Lab 07 -->
+        <div class="lab-panel" id="lab-07">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 07 · 连词词性与标点结构校验台</h4>
+            <span class="status-tag">从属 vs 介词 vs 连接副词</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab07Type('sub', this)">从属连词 (Although / Because)</button>
+            <button type="button" class="lab-tab" onclick="selectLab07Type('prep', this)">介词 (Despite / Because of)</button>
+            <button type="button" class="lab-tab" onclick="selectLab07Type('adv', this)">连接副词 (However / Therefore)</button>
+            <button type="button" class="lab-tab" onclick="selectLab07Type('parallel', this)">平行对称天平检验</button>
+          </div>
+          <div class="lab-stage" id="lab07-stage"></div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 07 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-07-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-07"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- MODULE 08: CLAUSE REDUCTION, INVERSION & EMPHASIS -->
+      <!-- ========================================================= -->
+      <article class="grammar-module" id="mod-08">
+        <div class="module-header">
+          <span class="step-badge">08</span>
+          <span class="status-tag">高阶精炼与修辞</span>
+          <span class="status-tag status-tag--en">Ch.16–22 Reduction, Inversion &amp; Cleft</span>
+          <button type="button" class="button button--secondary button--small" style="margin-left:auto;" onclick="toggleModuleMastered('mod-08', this)" id="master-btn-mod-08">标记本章已掌握</button>
+        </div>
+        <h2 class="module-title">从句降维简化全景、倒装句与强调句型</h2>
+        <p class="module-summary">遵循语言“高能效原则”，英语将冗余从句降维压缩为非谓语、无动词短语或独立主格；同时借由部分/完全/让步倒装与 It 强调句型凸显信息焦点。</p>
+
+        <h3 class="sub-heading" data-kind="rule">一、从句简化总纲：两大前提与三大路径（Ch.16–21）</h3>
+        <div class="inset" data-kind="rule">
+          <p style="margin-bottom:var(--space-xs);"><strong>简化两大不可逾越红线</strong>：① <strong>只简化从属从句，主句绝对完整</strong>；② <strong>从句主语与主句主语/先行词必须 100% 重合</strong>（若主语不一致，副词从句不得删除主语，必须改用<strong>独立主格结构</strong>）。</p>
+          <p style="margin-bottom:0;"><strong>通用三步算法</strong>：1. 按规则处理关系词/连词 → 2. 删除重复主语 → 3. 谓语降维（主动变 <span class="formula">V-ing</span>；被动删 Be 留 <span class="formula">p.p.</span>；主系表删 Be 留纯表语；含情态/未来变 <span class="formula">to V</span>）。</p>
+        </div>
+
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>从句类型</th>
+                <th>连词与 Be 动词处理法则</th>
+                <th>降维终点与 Master 示例</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>形容词从句简化 (Ch.17)</strong></td>
+                <td>关系代词作主语时彻底删关代；关代作宾语时可直接省略关代（动词不变）。</td>
+                <td>① <strong>V-ing</strong>：<em>Architects <strong>designing</strong> skyscrapers...</em><br>② <strong>p.p.</strong>：<em>The report <strong>published</strong> by...</em><br>③ <strong>to V</strong>：<em>the last candidate <strong>to be interviewed</strong></em>（不及物须留介词 <em>a house to live <strong>in</strong></em>）<br>④ <strong>无动词短语</strong>：<em>A student <strong>eager for</strong> knowledge...</em> / <em>Paris, <strong>the capital of France</strong>,...</em><br>⑤ <strong>whose+N → With+NP</strong>：<em>A girl <strong>with big blue eyes</strong></em></td>
+              </tr>
+              <tr>
+                <td><strong>副词从句简化 (Ch.18–20)</strong></td>
+                <td><strong>连词红绿灯</strong>：<br>🔴 <strong>红灯（因果 because/as/since）100% 彻底擦除！</strong><br>🟢 <strong>绿灯（时间/让步/条件 while/although/if）选择性保留。</strong><br>⚠️ <strong>抹去无实义 being / having been</strong>，直接留 p.p.。</td>
+                <td>① <strong>分词状语</strong>：<em>(While) <strong>walking</strong> in the park...</em> / <em><strong>Warned</strong> multiple times...</em><br>② <strong>先后完成态</strong>：<em><strong>Having finished</strong> the proposal...</em>（否定词置最前：<em><strong>Not having received</strong>...</em>）<br>③ <strong>无动词短语</strong>：<em>Although <strong>completely exhausted</strong>...</em> / <em>While <strong>in London</strong>...</em><br>④ <strong>独立主格（主语不同）</strong>：<em><strong>Weather permitting</strong>, we will go.</em> / <em><strong>The rainfall having stopped</strong>, the match resumed.</em></td>
+              </tr>
+              <tr>
+                <td><strong>名词从句简化 (Ch.21)</strong></td>
+                <td>疑问词保留，主语与情态动词合并退化为不定式。</td>
+                <td><em>I don't know <strong>what to do</strong>.</em>（源自 <em>what I should do</em>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inset--error" data-kind="trap">
+          <h4 class="mini-heading" style="color:var(--error); margin-top:0;">从句简化四大致命 Trap 诊所</h4>
+          <ul>
+            <li><span class="tag-err">垂悬分词病</span> <em>Walking down the street, a billboard fell on him.</em>（逻辑主语成了告示牌）→ 调整主句主语为 <em>he</em>。</li>
+            <li><span class="tag-err">原因连词残留病</span> ❌ <em>Because feeling sick, she left.</em> → 必须彻底擦除 <em>Because</em>，直接写 <strong>Feeling sick, she left.</strong></li>
+            <li><span class="tag-err">Be 词冗余病</span> ❌ <em>Being written in haste, the essay had errors.</em> → 擦除 <em>Being</em>，直接留 <strong>Written in haste...</strong></li>
+            <li><span class="tag-err">双重谓语崩溃病</span> ❌ <em>The student studied hard passed the test.</em> → 无连词不可有两个限定谓语，将前者降维为 <strong>studying hard</strong>。</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading" data-kind="rule">二、倒装句三大阵型与 It 强调句型（Ch.22）</h3>
+        <div class="table-wrap" data-kind="rule">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>句型阵型</th>
+                <th>触发条件与结构公式</th>
+                <th>绝对红线与经典例句</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>阵型一：部分倒装</strong></td>
+                <td><span class="formula">强调成分 + Aux / Be / Modal + S + V</span><br>① 否定/限制词置首（<em>Never, Seldom, Hardly, Little, No sooner...than, Not only...</em>）<br>② <span class="formula">Only + 状语</span> 置首<br>③ <span class="formula">So + Adj/Adv</span> 置首</td>
+                <td><em>Never <strong>have I</strong> seen...</em><br><em>Not only <strong>did he complete</strong> the project, but he also won...</em><br>⚠️ <strong>Only 修饰主语时绝不倒装</strong>：<em>Only John passed the test.</em></td>
+              </tr>
+              <tr>
+                <td><strong>阵型二：完全倒装</strong></td>
+                <td><span class="formula">方位/地点副词 + Verb + Subject</span><br>用于 <em>Down, Out, Here, There</em> 描绘生动画面或平衡长主语。</td>
+                <td><em>Down <strong>came the rain</strong>!</em><br>⚠️ <strong>主语为人称代词时绝对不倒装</strong>：<em>Here <strong>he comes</strong>!</em>（❌ <em>Here comes he!</em>）</td>
+              </tr>
+              <tr>
+                <td><strong>阵型三：as/though 让步倒装</strong></td>
+                <td><span class="formula">Adj / Adv / 单数名词 + as / though + S + V</span></td>
+                <td>⚠️ <strong>单数可数名词提前必须剥离冠词 a/an</strong>：<em><strong>Hero</strong> as he is...</em>（❌ <em>A hero as he is...</em>）</td>
+              </tr>
+              <tr>
+                <td><strong>协同 vs. 确认</strong></td>
+                <td><em>So + Aux + S</em>（另一人也一样）vs. <em>So + S + Aux</em>（确认同一人事实）</td>
+                <td><em>A: John is hardworking. B: <strong>So he is!</strong></em>（确实如此，不倒装）</td>
+              </tr>
+              <tr>
+                <td><strong>It 强调句型 (Cleft)</strong></td>
+                <td><span class="formula">It is / was + 被强调成分 + that / who + 剩余部分</span><br>检验方法：删去 <em>It is/was... that</em> 后句子仍完整。</td>
+                <td><strong>It was not until... that... 绝杀</strong>：<br><em>It was not until the chairman arrived <strong>that the meeting began</strong>.</em>（<strong>that 从句内部保持陈述语序，绝不倒装！</strong>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Lab 08 -->
+        <div class="lab-panel" id="lab-08">
+          <div class="lab-header">
+            <h4 class="lab-title">交互实验室 08 · 从句简化与句式变形“三步手术台”</h4>
+            <span class="status-tag">分步演进</span>
+          </div>
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab is-active" onclick="selectLab08Case(0, this)">① 原因状语从句简化（红灯去连词）</button>
+            <button type="button" class="lab-tab" onclick="selectLab08Case(1, this)">② 被动从句去 Be（擦除 being）</button>
+            <button type="button" class="lab-tab" onclick="selectLab08Case(2, this)">③ 主语不同 → 独立主格</button>
+            <button type="button" class="lab-tab" onclick="selectLab08Case(3, this)">④ Not until 倒装 vs 强调句</button>
+          </div>
+          <div class="lab-stage" id="lab08-stage"></div>
+        </div>
+
+        <div class="quiz-block" data-kind="quiz">
+          <div class="quiz-head">
+            <h3 class="sub-heading" style="margin:0; border:0;">模块 08 即时检测题（共 4 题）</h3>
+            <span class="status-tag" id="mod-08-quiz-progress">已完成 0 / 4</span>
+          </div>
+          <div id="quiz-container-mod-08"></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer-note">
+    <p style="margin:0;">内容整理自旋元佑《英语魔法师之语法俱乐部》与 DK《新视觉·人人学英语 英语语法全书》全系学习指南，按从简单句骨架到高阶简化倒装的循序渐进体系编排，供系统学习、快速检索与即时测验复习使用。</p>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. DATA DEFINITIONS (Backtick literals only, no trailing commas)
+    // =========================================================
+
+    var LAB01_SAMPLES = [
+      {
+        pattern: `句型一：S + Vi（完全不及物）`,
+        explain: `剥离方式状语 soundly 与时间状语 all night 后，核心骨架为 The baby slept，语义完全独立，不需要宾语或补语。`,
+        tokens: [
+          { role: `S`, word: `The baby`, type: `core` },
+          { role: `Vi`, word: `slept`, type: `core` },
+          { role: `Adv 方式`, word: `soundly`, type: `mod` },
+          { role: `Adv 时间`, word: `all night.`, type: `mod` }
+        ]
+      },
+      {
+        pattern: `句型二：S + Vi + SC（连系动词 + 主补）`,
+        explain: `剥离地点介词短语 in the bakery 后，smells 是感官连系动词，形容词 delightful 补充说明主语 bread（bread = delightful）。`,
+        tokens: [
+          { role: `S`, word: `The fresh bread`, type: `core` },
+          { role: `PrepP 地点`, word: `in the bakery`, type: `mod` },
+          { role: `V-link`, word: `smells`, type: `core` },
+          { role: `SC 主补`, word: `delightful.`, type: `core` }
+        ]
+      },
+      {
+        pattern: `句型四：S + Vt + IO + DO（双宾授受）`,
+        explain: `检验双宾 vs 宾补：He called me an ambulance 中，"Me is an ambulance" 逻辑不成立，故为双宾语（为我叫了一辆救护车）。`,
+        tokens: [
+          { role: `S`, word: `He`, type: `core` },
+          { role: `Vt`, word: `called`, type: `core` },
+          { role: `IO 间宾`, word: `me`, type: `core` },
+          { role: `DO 直宾`, word: `an ambulance`, type: `core` },
+          { role: `Adv 时间`, word: `immediately.`, type: `mod` }
+        ]
+      },
+      {
+        pattern: `句型五：S + Vt + O + OC（宾语 + 宾补）`,
+        explain: `旋元佑验证法：提取 O 和 OC 加上 Be 动词 → "Sleep deprivation is a major health risk" 完全成立！故为宾补句型。`,
+        tokens: [
+          { role: `Adv 时间`, word: `Recently,`, type: `mod` },
+          { role: `S`, word: `studies`, type: `core` },
+          { role: `Vt`, word: `consider`, type: `core` },
+          { role: `O 宾语`, word: `sleep deprivation`, type: `core` },
+          { role: `OC 宾补`, word: `a major health risk.`, type: `core` }
+        ]
+      }
+    ];
+
+    var LAB02_SAMPLES = [
+      {
+        explain: `剥离介词短语 of these products 与伴随短语 along with... 后，真实主语中心词是单数名词 The quality，因此谓语必须用单数 has。`,
+        tokens: [
+          { role: `Head Noun 单数`, word: `The quality`, type: `core` },
+          { role: `PrepP 干扰`, word: `of these products,`, type: `mod` },
+          { role: `伴随介词干扰`, word: `along with their designs,`, type: `mod` },
+          { role: `Verb 单数`, word: `has attracted`, type: `core` },
+          { role: `O`, word: `global buyers.`, type: `core` }
+        ]
+      },
+      {
+        explain: `the number of 意为“……的数量”，中心词是单数 number（而非复数名词 tourists），故动词必须用单数 has。`,
+        tokens: [
+          { role: `Head Noun 单数`, word: `The number`, type: `core` },
+          { role: `PrepP 干扰`, word: `of foreign tourists`, type: `mod` },
+          { role: `Verb 单数`, word: `has increased`, type: `core` },
+          { role: `Adv`, word: `steadily.`, type: `mod` }
+        ]
+      },
+      {
+        explain: `Neither A nor B 遵循就近原则！先忽略 Neither the manager，紧邻动词的是复数 the employees，故用复数 were。`,
+        tokens: [
+          { role: `远端主语`, word: `Neither the manager`, type: `mod` },
+          { role: `连词`, word: `nor`, type: `mod` },
+          { role: `就近主语 复数`, word: `the employees`, type: `core` },
+          { role: `Verb 复数`, word: `were aware`, type: `core` },
+          { role: `PrepP`, word: `of the breach.`, type: `mod` }
+        ]
+      },
+      {
+        explain: `Between the two hills 是地点介词短语置于句首引发完全倒装，真实主语被押后至动词之后，为单数 a small village，故动词用 lies。`,
+        tokens: [
+          { role: `地点状语置首`, word: `Between the two hills`, type: `mod` },
+          { role: `Verb 单数`, word: `lies`, type: `core` },
+          { role: `后置真实主语`, word: `a small peaceful village.`, type: `core` }
+        ]
+      }
+    ];
+
+    var TENSE_MATRIX_DATA = [
+      { id: `p-s`, time: `过去 Past`, aspect: `简单 Simple`, name: `一般过去时`, form: `V-ed`, split: `无助动词，动词本身表过去事实`, ex: `Shakespeare wrote Hamlet in the early 17th century.`, note: `表示过去封闭时间点的独立事实，与现在彻底切割。` },
+      { id: `p-p`, time: `过去 Past`, aspect: `进行 Progressive`, name: `过去进行时`, form: `was/were + V-ing`, split: `was/were (过去时间) + V-ing (进行切片)`, ex: `She was walking in the park when it rained.`, note: `捕捉过去某一时刻正在进行的动态动作切片。` },
+      { id: `p-pf`, time: `过去 Past`, aspect: `完成 Perfect`, name: `过去完成时`, form: `had + p.p.`, split: `had (过去时间) + p.p. (完成拉线)`, ex: `The train had left before I arrived at the station.`, note: `必须存在过去参照点 t2（arrived），严禁无参照孤立使用！` },
+      { id: `p-pp`, time: `过去 Past`, aspect: `完成进行`, name: `过去完成进行时`, form: `had been + V-ing`, split: `had (过去) + been (完成) + V-ing (进行)`, ex: `He had been waiting for two hours before the bus came.`, note: `持续拉线直到过去某一参照点为止且未中断。` },
+      { id: `n-s`, time: `现在 Present`, aspect: `简单 Simple`, name: `一般现在时`, form: `V / V-s`, split: `表超越时间限制的客观真理或长期常态`, ex: `The Earth revolves around the Sun.`, note: `时间与条件状语从句表达未来时，也强制降级用一般现在时（主将从现）。` },
+      { id: `n-p`, time: `现在 Present`, aspect: `进行 Progressive`, name: `现在进行时`, form: `am/is/are + V-ing`, split: `am/is/are (现在时间) + V-ing (进行切片)`, ex: `They are designing a new architecture right now.`, note: `DK 提醒：know, believe, love, belong 等状态动词严禁使用进行时！` },
+      { id: `n-pf`, time: `现在 Present`, aspect: `完成 Perfect`, name: `现在完成时`, form: `have/has + p.p.`, split: `have/has (现在时间) + p.p. (完成拉线)`, ex: `He has lived in this city for five years.`, note: `从过去拉线延伸至今 (NOW)，强调对现在的影响或累积。` },
+      { id: `n-pp`, time: `现在 Present`, aspect: `完成进行`, name: `现在完成进行时`, form: `have/has been + V-ing`, split: `have/has (现在) + been (完成) + V-ing (进行)`, ex: `She has been preparing for the debate all week.`, note: `动作从过去一直持续到现在且目前仍在进行。` },
+      { id: `f-s`, time: `未来 Future`, aspect: `简单 Simple`, name: `一般将来时`, form: `will + V`, split: `will (未来时间助动词) + V原形`, ex: `We will launch the campaign as soon as it is signed.`, note: `主句用 will，但时间/条件从句内必须用一般现在时。` },
+      { id: `f-p`, time: `未来 Future`, aspect: `进行 Progressive`, name: `将来进行时`, form: `will be + V-ing`, split: `will (未来) + be + V-ing (进行切片)`, ex: `I will be sleeping at 11 PM tonight.`, note: `表示未来某一特定时刻切片正处于某动作中。` },
+      { id: `f-pf`, time: `未来 Future`, aspect: `完成 Perfect`, name: `将来完成时`, form: `will have + p.p.`, split: `will (未来) + have + p.p. (完成拉线)`, ex: `By next Friday, we will have completed all tasks.`, note: `拉线截止到未来某一参考点 t3 为止。` },
+      { id: `f-pp`, time: `未来 Future`, aspect: `完成进行`, name: `将来完成进行时`, form: `will have been + V-ing`, split: `will (未来) + have been (完成) + V-ing (进行)`, ex: `By June, she will have been working here for a decade.`, note: `动作持续不中断直到未来某一截止点。` }
+    ];
+
+    var LAB04_MODES = {
+      stop: {
+        title: `stop + to V vs. stop + V-ing`,
+        items: [
+          { form: `He stopped to smoke.`, tag: `不定式作目的状语（未竟转向）`, meaning: `他停下手中的工作，转向去抽烟（抽烟在停下动作时尚未发生）。` },
+          { form: `He stopped smoking.`, tag: `动名词作宾语（终止既成事实）`, meaning: `他戒烟了（终止正在进行或长期习惯的抽烟动作）。` }
+        ]
+      },
+      remember: {
+        title: `remember + to V vs. remember + V-ing`,
+        items: [
+          { form: `Remember to lock the door.`, tag: `指向未来（尚未执行）`, meaning: `记得要去锁门（锁门这件事还没做，提醒未来执行）。` },
+          { form: `I remember locking the door.`, tag: `既成事实（过去经历）`, meaning: `我记得我锁过门了（锁门发生在过去，是已成事实的记忆）。` }
+        ]
+      },
+      try: {
+        title: `try + to V vs. try + V-ing`,
+        items: [
+          { form: `She tried to lift the heavy box.`, tag: `企图与努力（未必成功）`, meaning: `她费力试图去抬起那个重箱子，强调企图克服困难。` },
+          { form: `Try adding some salt to the soup.`, tag: `实际尝试体验（试做看看）`, meaning: `试着往汤里加点盐看看味道效果。` }
+        ]
+      },
+      see: {
+        title: `感官动词 see / hear + O + do / doing / done`,
+        items: [
+          { form: `I saw him cross the street.`, tag: `裸不定式 do（全过程）`, meaning: `我看见他穿过了马路（记录从一侧走到另一侧的完整过程）。` },
+          { form: `I saw him crossing the street.`, tag: `现在分词 doing（动态切片）`, meaning: `我看见他正在穿马路（抓拍到正在过马路的瞬间动作）。` },
+          { form: `I heard my name called.`, tag: `过去分词 done（被动关系）`, meaning: `我听到我的名字被叫到（名字是被呼唤的受体）。` }
+        ]
+      }
+    };
+
+    var LAB05_PRESETS = [
+      {
+        sentence: `a beautiful small antique square brown French wooden writing desk`,
+        explain: `按照 DK OSASCOMP 法则：主观评价 (beautiful) → 尺寸 (small) → 年龄 (antique) → 形状 (square) → 颜色 (brown) → 来源 (French) → 材料 (wooden) → 用途 (writing) → 名词 (desk)。`,
+        chips: [
+          { code: `D`, label: `限定词`, word: `a` },
+          { code: `O`, label: `主观`, word: `beautiful` },
+          { code: `S`, label: `尺寸`, word: `small` },
+          { code: `A`, label: `年龄`, word: `antique` },
+          { code: `S`, label: `形状`, word: `square` },
+          { code: `C`, label: `颜色`, word: `brown` },
+          { code: `O`, label: `来源`, word: `French` },
+          { code: `M`, label: `材料`, word: `wooden` },
+          { code: `P`, label: `用途`, word: `writing` },
+          { code: `N`, label: `中心词`, word: `desk` }
+        ]
+      },
+      {
+        sentence: `a warm old green nylon sleeping bag`,
+        explain: `顺序依次为：主观感受 warm → 年龄 old → 颜色 green → 材料 nylon → 用途 sleeping → 名词 bag。`,
+        chips: [
+          { code: `D`, label: `限定词`, word: `a` },
+          { code: `O`, label: `主观`, word: `warm` },
+          { code: `A`, label: `年龄`, word: `old` },
+          { code: `C`, label: `颜色`, word: `green` },
+          { code: `M`, label: `材料`, word: `nylon` },
+          { code: `P`, label: `用途`, word: `sleeping` },
+          { code: `N`, label: `中心词`, word: `bag` }
+        ]
+      },
+      {
+        sentence: `two lovely long red Italian silk scarves`,
+        explain: `注意用途与材料的位置：来源 Italian 在材料 silk 之前，主观 lovely 在尺寸 long 之前。`,
+        chips: [
+          { code: `D`, label: `限定词`, word: `two` },
+          { code: `O`, label: `主观`, word: `lovely` },
+          { code: `S`, label: `尺寸`, word: `long` },
+          { code: `C`, label: `颜色`, word: `red` },
+          { code: `O`, label: `来源`, word: `Italian` },
+          { code: `M`, label: `材料`, word: `silk` },
+          { code: `N`, label: `中心词`, word: `scarves` }
+        ]
+      }
+    ];
+
+    var LAB06_MODES = [
+      {
+        label: `0 退格：直陈条件句（现实极可能发生）`,
+        ifPart: `If it rains tomorrow,`,
+        mainPart: `I will stay at home.`,
+        logic: `客观概率假设，无需拉开心理距离。从句用一般现在时 rains（主将从现），主句用一般将来时 will stay。`
+      },
+      {
+        label: `退格 1 步：与现在事实相反（过去式表达心理距离）`,
+        ifPart: `If I had enough time right now,`,
+        mainPart: `I would attend the conference.`,
+        logic: `现实是“现在没时间”。为表达非事实假想，从句动词退格一步用过去式 had（Be 一律用 were），主句用 would + V原形。`
+      },
+      {
+        label: `退格 2 步：与过去事实相反（过去完成时重写历史）`,
+        ifPart: `If the driver had seen the sign,`,
+        mainPart: `he would have avoided the collision.`,
+        logic: `过去事实是“没看到且撞了”。事件本身在过去，再退一格用过去完成时 had seen，主句用 would have + p.p.。`
+      },
+      {
+        label: `If 省略倒装（仅限 were / had助动词 / should）`,
+        ifPart: `Had he known the risk, (原 If he had known...)`,
+        mainPart: `he would not have invested.`,
+        logic: `删除 If 后将助动词 had 提前构成部分倒装。警告：若 had 为实义动词“拥有”，如 If I had time，绝对不可倒装！`
+      }
+    ];
+
+    var LAB07_TYPES = {
+      sub: {
+        heading: `从属连词 (Subordinating Conjunctions)：粘合从句与主句`,
+        good: `Although he worked hard, he failed the exam.`,
+        bad: `Although he worked hard, but he failed the exam.（双重连词互斥崩溃！）`,
+        rule: `although, because, when, if 等后必须接完整主谓句 S+V，且不可与 but / so 同时出现。`
+      },
+      prep: {
+        heading: `介词短语 (Prepositional Phrases)：仅接名词短语 NP 或 V-ing`,
+        good: `Despite his hard work, he failed the exam.`,
+        bad: `Despite he worked hard, he failed.（Despite 是介词，严禁直接接完整句子 S+V，也不可加 of！）`,
+        rule: `despite, in spite of, because of, due to 属于介词性质，后面只能接名词短语或动名词。`
+      },
+      adv: {
+        heading: `连接副词 (Conjunctive Adverbs)：无语法粘合力，必用分号或句号断开`,
+        good: `He worked hard; however, he failed the exam.`,
+        bad: `He worked hard, however, he failed.（Run-on Sentence 逗号切句崩溃！）`,
+        rule: `however, therefore, nevertheless 在句法上只是副词，不能用逗号直接连接两个独立句子。`
+      },
+      parallel: {
+        heading: `对等与平行天平检验：形态、位置与比较对象 100% 对称`,
+        good: `The population of Tokyo is larger than that of London.`,
+        bad: `The population of Tokyo is larger than London.（拿“人口”和“城市”比较，逻辑失衡！）`,
+        rule: `and/or/but 两端词性形态必须一致（如 hiking, swimming, and riding），比较时用 that of / those of 补齐对称实体。`
+      }
+    };
+
+    var LAB08_CASES = [
+      {
+        title: `因果状语从句简化（红灯法则：强制擦除连词）`,
+        original: `Because he felt extremely exhausted, he left the office early.`,
+        step1: `Step 1 查主语与连词：主从句主语均为 he（100% 重合）。because 属于因果连词（绝对红灯），必须彻底擦除！`,
+        step2: `Step 2 删主语并降维动词：删除重复主语 he，主动一般态 felt 转为现在分词 feeling。`,
+        result: `Feeling extremely exhausted, he left the office early.`
+      },
+      {
+        title: `被动从句简化（铁律：彻底抹去 being / having been）`,
+        original: `Because it was written in great haste, the essay contained several errors.`,
+        step1: `Step 1 查主语与连词：主语 it 即 the essay（重合）。擦除因果连词 Because 与主语 it。`,
+        step2: `Step 2 抹去 Be 词：被动语态 was written 中，was 降维为 being 属无实义 Be 词，必须彻底抹去！`,
+        result: `Written in great haste, the essay contained several errors.`
+      },
+      {
+        title: `主语不一致 → 独立主格结构 (Absolute Construction)`,
+        original: `After the rainfall stopped, the match resumed immediately.`,
+        step1: `Step 1 检查主语：前句主语是 the rainfall，主句主语是 the match，两者不一致！严禁删除前句主语！`,
+        step2: `Step 2 构建独立主格：擦除连词 After，保留从句主语 the rainfall，将先发生的动作 stopped 转为完成分词 having stopped。`,
+        result: `The rainfall having stopped, the match resumed immediately.`
+      },
+      {
+        title: `Not until 部分倒装 vs. It was not until 强调句对比`,
+        original: `The meeting did not begin until the chairman arrived.`,
+        step1: `路径 A（Not until 置首触发部分倒装）：将 Not until... 提至句首，主句借用助动词 did 提前至主语前。`,
+        step2: `路径 B（It was not until... that 强调句）：将 not until... 打包放入强调框，that 后从句恢复正常陈述语序，绝不倒装！`,
+        result: `倒装：Not until the chairman arrived did the meeting begin. ｜ 强调：It was not until the chairman arrived that the meeting began.`
+      }
+    ];
+
+    // 32 Interactive Diagnostic Quiz Questions (4 per Module, strictly grounded in source guides)
+    var QUIZ_BANK = [
+      // MOD 01
+      {
+        id: `q-01-1`, mod: `mod-01`, topic: `句型一与句型二辨析（旋元佑 Ch.1）`,
+        q: `判断句子 "The fresh bread in the bakery smells delightful." 属于哪种基本句型，delightful 充当什么成分？`,
+        options: [
+          `S + Vi + SC；delightful 是形容词作主语补语 (SC)`,
+          `S + Vt + O；delightful 是名词作宾语 (O)`,
+          `S + Vi；in the bakery smells 一起构成完全不及物谓语`,
+          `S + Vt + O + OC；bakery 是宾语，delightful 是宾补`
+        ],
+        ans: 0,
+        explain: `smells 是感官连系动词（不完全不及物动词），自身语义不完整，需要形容词 delightful 作主语补语说明主语 bread 的特征（bread = delightful）。in the bakery 是地点介词短语作状语，不计入基本句型。`
+      },
+      {
+        id: `q-01-2`, mod: `mod-01`, topic: `双宾语 vs. 宾语补语验证绝杀`,
+        q: `下列哪一个句子属于“S + Vt + O + OC（宾语 + 宾补）”句型，而非双宾句型？`,
+        options: [
+          `He called me an ambulance right after the accident.`,
+          `My mother cooked us a warm dinner.`,
+          `The jury found the defendant innocent of all charges.`,
+          `She sent him a detailed email yesterday.`
+        ],
+        ans: 2,
+        explain: `运用旋元佑“加 Be 动词验证法”：在 defendant 和 innocent 之间加 Be 动词 → "The defendant was innocent" 语义完全成立（O = OC），故为句型五。其余三项均不成立（Me is an ambulance ❌），均为双宾句型。`
+      },
+      {
+        id: `q-01-3`, mod: `mod-01`, topic: `双宾授受动词介词选择`,
+        q: `将双宾句 "My uncle bought me a vintage watch." 改写为单宾介词结构时，应填入哪个介词？`,
+        options: [
+          `to（强调单向方向传递）`,
+          `for（强调为某人代劳与受益）`,
+          `with（强调伴随工具）`,
+          `at（强调空间坐标点）`
+        ],
+        ans: 1,
+        explain: `buy, make, cook, prepare 等动词强调“替某人做/购买使其受益”，转换为单宾结构时必须使用介词 for（bought a vintage watch for me）。give, send, pass, teach 等强调单向传递则用 to。`
+      },
+      {
+        id: `q-01-4`, mod: `mod-01`, topic: `句型五使役结构改写`,
+        q: `若用 S + Vt + O + OC 句型把 "The news was shocking. It made everyone silent." 精炼为一句，最准确的是？`,
+        options: [
+          `The shocking news made everyone silently.`,
+          `The shocking news made everyone silent.`,
+          `The shocking news happened everyone silent.`,
+          `The shocking news gave everyone silent.`
+        ],
+        ans: 1,
+        explain: `made 为不完全及物动词，everyone 作宾语 (O)，形容词 silent 作宾语补语 (OC)，满足 Everyone was silent (O = OC)。不可误用副词 silently 作补语。`
+      },
+
+      // MOD 02
+      {
+        id: `q-02-1`, mod: `mod-02`, topic: `易混淆介词逻辑辨析（Ch.10）`,
+        q: `诊断改错："Excepting English, she can also speak German and Japanese fluently." 此句应如何修正？`,
+        options: [
+          `将 Excepting 改为 Except for`,
+          `将 Excepting 改为 Besides`,
+          `将 also 删除并保留 Excepting`,
+          `将 Excepting 改为 Despite`
+        ],
+        ans: 1,
+        explain: `后半句出现了 also（还），表明英语也在她会说的语言范围内，逻辑是“包含累加”而非“排除扣除”。表达“除……之外还有”必须用 Besides。`
+      },
+      {
+        id: `q-02-2`, mod: `mod-02`, topic: `by vs. until 时空特征（Ch.10）`,
+        q: `All project deliverables must be completed _______ Friday afternoon, but the team will remain on-site _______ Saturday morning.`,
+        options: [
+          `until ; by`,
+          `by ; until`,
+          `for ; by`,
+          `since ; until`
+        ],
+        ans: 1,
+        explain: `complete（完成）是一次性结束的动作，搭配截止时间点介词 by；remain（留守）是持续性状态，必须搭配延续介词 until。`
+      },
+      {
+        id: `q-02-3`, mod: `mod-02`, topic: `干扰成分剥离与中心词锁定（Ch.11）`,
+        q: `The quality of these handmade products, along with their unique artistic designs, _______ attracted buyers from all over the world.`,
+        options: [
+          `have`,
+          `has`,
+          `are`,
+          `were`
+        ],
+        ans: 1,
+        explain: `剥离介词短语 of these handmade products 与伴随短语 along with their unique artistic designs 后，句子的真实主语中心词是单数抽象名词 The quality，故谓语必用单数 has。`
+      },
+      {
+        id: `q-02-4`, mod: `mod-02`, topic: `集合名词意义一致与数量短语（Ch.11）`,
+        q: `The research committee _______ currently negotiating among themselves, while the number of new applicants _______ increased sharply.`,
+        options: [
+          `is ; have`,
+          `are ; has`,
+          `is ; has`,
+          `are ; have`
+        ],
+        ans: 1,
+        explain: `第一空有线索短语 among themselves（成员彼此之间），说明 committee 强调各个成员个体，根据意义一致原则用复数 are；第二空 the number of 中心词为单数 number（数量），用单数 has。`
+      },
+
+      // MOD 03
+      {
+        id: `q-03-1`, mod: `mod-03`, topic: `状态动词进行时禁忌（Ch.3）`,
+        q: `选出语法完全正确的句子：`,
+        options: [
+          `I am knowing the exact answer to this equation.`,
+          `This ancient manuscript is belonging to the national museum.`,
+          `The committee consists of five senior specialists.`,
+          `She is possessing three patents in robotics.`
+        ],
+        ans: 2,
+        explain: `know, belong, possess, consist 均属于 DK 语法中的“状态动词（State Verbs）”，表达稳定的认知、归属或构成状态，无动态起止切片，严禁使用进行时！`
+      },
+      {
+        id: `q-03-2`, mod: `mod-03`, topic: `过去完成时参照点铁律（Ch.3）`,
+        q: `下列哪个句子存在“过去完成式孤立病”的语法错误？`,
+        options: [
+          `The train had left before I arrived at the station.`,
+          `He had graduated from college in 2018.`,
+          `By the time the firefighters arrived, the fire had already spread.`,
+          `She realized that she had forgotten her passport at home.`
+        ],
+        ans: 1,
+        explain: `“He had graduated from college in 2018.” 句中只有单一过去时间 in 2018，缺乏另一个过去参照点 t2，严禁孤立使用 had + p.p.，应改为一般过去时 graduated。`
+      },
+      {
+        id: `q-03-3`, mod: `mod-03`, topic: `历史已故人物时态与主将从现`,
+        q: `Shakespeare _______ Hamlet in the early 17th century, and if it _______ tomorrow, our outdoor drama rehearsal will be canceled.`,
+        options: [
+          `has written ; rains`,
+          `wrote ; will rain`,
+          `wrote ; rains`,
+          `had written ; rains`
+        ],
+        ans: 2,
+        explain: `莎士比亚已逝世，创作动作与现在彻底切割，用一般过去时 wrote；第二空在 if 条件状语从句中，遵循“主将从现”铁律，使用一般现在时 rains。`
+      },
+      {
+        id: `q-03-4`, mod: `mod-03`, topic: `复合动词助动词分工法则`,
+        q: `按照旋元佑“前面助动词表时间，后面分词表状态”的铁律，动词词组 "will have been working" 属于哪种时态？`,
+        options: [
+          `将来进行时`,
+          `现在完成进行时`,
+          `将来完成时`,
+          `将来完成进行时`
+        ],
+        ans: 3,
+        explain: `will（未来时间助动词）+ have been（完成状态）+ working（进行状态分词）= 将来完成进行时。`
+      },
+
+      // MOD 04
+      {
+        id: `q-04-1`, mod: `mod-04`, topic: `介词 to 与动名词动词矩阵（Ch.4–5）`,
+        q: `We are looking forward to _______ the museum, and the board decided to delay _______ the overseas market.`,
+        options: [
+          `visit ; expanding`,
+          `visiting ; to expand`,
+          `visiting ; expanding`,
+          `visit ; to expand`
+        ],
+        ans: 2,
+        explain: `look forward to 中的 to 是介词，必须接动名词 visiting；delay（推迟）属于只能接动名词 V-ing 作宾语的动词，故用 expanding。`
+      },
+      {
+        id: `q-04-2`, mod: `mod-04`, topic: `不定式意外结果状语与介词保留（Ch.4）`,
+        q: `He returned home after twenty years abroad, _______ that his childhood town had changed completely, and he had no chair to _______.`,
+        options: [
+          `finding ; sit`,
+          `only to find ; sit on`,
+          `only finding ; sit on`,
+          `to found ; sit`
+        ],
+        ans: 1,
+        explain: `only to find 表示出乎意料、令人感叹的结果状语；sit 为不及物动词，修饰名词 chair 作后置定语时必须保留介词 on（to sit on）。`
+      },
+      {
+        id: `q-04-3`, mod: `mod-04`, topic: `感官动词全过程 vs. 使役被动还原 to`,
+        q: `I heard someone _______ at the door three times, and later the manager was made _______ after the scandal.`,
+        options: [
+          `knock ; to resign`,
+          `knocking ; resign`,
+          `to knock ; to resign`,
+          `knock ; resign`
+        ],
+        ans: 0,
+        explain: `hear 为感官动词，强调听到敲门“三下”的全过程事实用裸不定式 knock；使役动词 make 变为被动语态时，直接强迫消失，必须还原 to（was made to resign）。`
+      },
+      {
+        id: `q-04-4`, mod: `mod-04`, topic: `垂悬分词诊断（Ch.6）`,
+        q: `下列哪一句修复了 "❌ Not knowing what to do, the problem remained unsolved." 的垂悬分词错误？`,
+        options: [
+          `Not knowing what to do, the problem stayed unsolved.`,
+          `Not known what to do, the problem remained unsolved.`,
+          `Not knowing what to do, he left the problem unsolved.`,
+          `Didn't know what to do, he left the problem unsolved.`
+        ],
+        ans: 2,
+        explain: `原句句首 Not knowing 的逻辑主语误成了 the problem（问题不知道怎么办）。将主句主语调整为动作发出者 he（he left the problem unsolved），即彻底修复逻辑一致问题。`
+      },
+
+      // MOD 05
+      {
+        id: `q-05-1`, mod: `mod-05`, topic: `DK OSASCOMP 形容词排序与复合形容词（Ch.7）`,
+        q: `下列哪一组名词短语的形容词排序与复合结构完全符合语法规范？`,
+        options: [
+          `a wooden round small French table / a 30-minutes lecture`,
+          `a small round French wooden table / a 30-minute lecture`,
+          `a French small round wooden table / a 30-minute lecture`,
+          `a small French round wooden table / a 30-minutes lecture`
+        ],
+        ans: 1,
+        explain: `按 OSASCOMP：尺寸 small → 形状 round → 来源 French → 材料 wooden → 名词 table；且“数字+名词”连字符复合形容词中，名词一律用单数（30-minute）。`
+      },
+      {
+        id: `q-05-2`, mod: `mod-05`, topic: `拉丁比较形容词搭配（Ch.7）`,
+        q: `改正病句："The new software is far superior than the old version in terms of processing speed."`,
+        options: [
+          `将 than 改为 to`,
+          `将 superior 改为 more superior`,
+          `将 far 改为 very`,
+          `将 than 改为 as`
+        ],
+        ans: 0,
+        explain: `superior, inferior, senior, junior 等源自拉丁语的比较形容词本身已含比较意味，固定与介词 to 搭配，严禁使用 than。`
+      },
+      {
+        id: `q-05-3`, mod: `mod-05`, topic: `同源双重形态副词辨析（Ch.8）`,
+        q: `The student worked so _______ that he _______ had any time for recreation, and I haven't heard from him _______.`,
+        options: [
+          `hardly ; hard ; late`,
+          `hard ; hardly ; lately`,
+          `hard ; hard ; lately`,
+          `hardly ; hardly ; late`
+        ],
+        ans: 1,
+        explain: `worked hard（努力工作）；hardly had any time（几乎没有时间，表否定）；lately（最近、近来，配合现在完成时）。`
+      },
+      {
+        id: `q-05-4`, mod: `mod-05`, topic: `副词位置与动宾隔离禁忌（Ch.8）`,
+        q: `下列哪一句话的副词位置完全正确？`,
+        options: [
+          `He reads carefully the financial report every morning.`,
+          `She always is punctual for Monday meetings.`,
+          `Of all the candidates, Ms. Gable presented her proposal most persuasively.`,
+          `He hasn't hardly finished the assignment yet.`
+        ],
+        ans: 2,
+        explain: `A 犯了“动宾隔离”大忌（carefully 不可夹在 reads 和 report 之间）；B 违反“Be 后、助后、实前”（应为 is always）；D 犯了双重否定错误（hasn't + hardly）；C 最高级 most persuasively 置于宾语后，完全正确。`
+      },
+
+      // MOD 06
+      {
+        id: `q-06-1`, mod: `mod-06`, topic: `与过去事实相反的时间退格（Ch.9）`,
+        q: `If the driver _______ the warning sign earlier, he _______ the collision yesterday.`,
+        options: [
+          `saw ; would avoid`,
+          `had seen ; would avoid`,
+          `had seen ; would have avoided`,
+          `would see ; had avoided`
+        ],
+        ans: 2,
+        explain: `事件发生于 yesterday（与过去事实相反），需时间退格两步：If 从句用过去完成时 had seen，主句用 would have + p.p.（would have avoided）。`
+      },
+      {
+        id: `q-06-2`, mod: `mod-06`, topic: `If 省略与实义动词 had 陷阱（Ch.9）`,
+        q: `下列哪一句的虚拟条件句省略倒装是语法错误的？`,
+        options: [
+          `Were I you, I would reconsider the contract.`,
+          `Had he known the truth, he would have acted differently.`,
+          `Should it rain tomorrow, the outdoor concert would be postponed.`,
+          `Had I enough money now, I would buy that apartment.`
+        ],
+        ans: 3,
+        explain: `只有当 had 是过去完成时的助动词（had + p.p.）时才能省略 If 倒装。D 项中的 had 是表示“拥有”的实义动词，绝对不能倒装！应写为 If I had enough money now...`
+      },
+      {
+        id: `q-06-3`, mod: `mod-06`, topic: `意志动词强制虚拟语气（Ch.9）`,
+        q: `The board of directors insisted that the new safety protocol _______ immediately without any delay.`,
+        options: [
+          `was implemented`,
+          `be implemented`,
+          `is implemented`,
+          `would be implemented`
+        ],
+        ans: 1,
+        explain: `insist 表示“坚决要求”时引导名词性从句，谓语强制使用 (should) + V原形，且不受主句过去时 insisted 影响。协议是“被执行”，故为 (should) be implemented。`
+      },
+      {
+        id: `q-06-4`, mod: `mod-06`, topic: `It is high time & wish 特殊虚拟（Ch.9）`,
+        q: `It is high time that we _______ effective measures to protect the environment, and I wish I _______ on a sunny beach right now.`,
+        options: [
+          `take ; am`,
+          `took ; were`,
+          `will take ; was`,
+          `had taken ; were`
+        ],
+        ans: 1,
+        explain: `It is high time that... 从句必须用过去式（took）或 should + V原形；I wish... 与现在事实（right now）相反时退格一步用过去式，Be 动词一律用 were。`
+      },
+
+      // MOD 07
+      {
+        id: `q-07-1`, mod: `mod-07`, topic: `名词性从句位置与语序（Ch.12）`,
+        q: `_______ the project will succeed depends on _______ thoroughly the team prepares for potential risks.`,
+        options: [
+          `If ; how`,
+          `Whether ; how`,
+          `That ; what`,
+          `Whether ; what`
+        ],
+        ans: 1,
+        explain: `第一空位于句首作主语表达“是否”，严禁用 If，必选 Whether；第二空介词 on 后从句修饰副词 thoroughly（多么彻底），必选副词引导词 how。`
+      },
+      {
+        id: `q-07-2`, mod: `mod-07`, topic: `定语从句 that 禁忌与多余代词（Ch.13）`,
+        q: `选出定语从句语法完全无误的一句：`,
+        options: [
+          `Beijing, that is the capital of China, has a rich history.`,
+          `The book I bought it yesterday is very fascinating.`,
+          `The project on which we are currently working requires extensive cooperation.`,
+          `The tool with that he repaired the machine broke.`
+        ],
+        ans: 2,
+        explain: `A 逗号后非限定性定语从句禁用 that；B 关系代词已作宾语，末尾保留 it 属双重宾语错误；D 介词 with 正后方禁用 that；C 介词前置构成 on which，完全正确。`
+      },
+      {
+        id: `q-07-3`, mod: `mod-07`, topic: `状语从句连词互斥与标点（Ch.14）`,
+        q: `下列哪一句正确运用了让步或转折逻辑连接词？`,
+        options: [
+          `Although the storm was fierce, but the flight landed safely.`,
+          `Despite the storm was fierce, the flight landed safely.`,
+          `The storm was fierce, however, the flight landed safely.`,
+          `Despite the fierce storm, the flight landed safely.`
+        ],
+        ans: 3,
+        explain: `A 犯了 although 与 but 共用病；B 的 Despite 是介词不可接完整从句；C 的 however 是连接副词，前面必须用分号或句号而非逗号；D 用介词 Despite + 名词短语，完全正确。`
+      },
+      {
+        id: `q-07-4`, mod: `mod-07`, topic: `平行结构、比较对称与 Not only 倒装（Ch.15）`,
+        q: `_______ complete the project on time, _______ an international award, proving his productivity is higher than _______ his peers.`,
+        options: [
+          `Not only did he ; but he also won ; that of`,
+          `Not only he did ; but also won ; those of`,
+          `Not only did he ; and he won ; /`,
+          `He not only did ; but he also won ; that of`
+        ],
+        ans: 0,
+        explain: `Not only 置于句首触发前句部分倒装（did he complete），but he also won 后句保持陈述语序；不可数名词 productivity 的对称比较代词必用 that of。`
+      },
+
+      // MOD 08
+      {
+        id: `q-08-1`, mod: `mod-08`, topic: `完成分词否定前置与去 being 铁律（Ch.18–19）`,
+        q: `_______ any reply from the manager, John reviewed the contract _______ by the legal team.`,
+        options: [
+          `Having not received ; being drafted`,
+          `Not having received ; drafted`,
+          `Because not having received ; drafted`,
+          `Not having received ; having been drafted`
+        ],
+        ans: 1,
+        explain: `非谓语否定词 Not 一律放在分词短语最前端（Not having received），且因果连词 because 须彻底擦除；被动分词修饰 contract 时，须抹去冗余 Be 词 being / having been，直接留过去分词 drafted。`
+      },
+      {
+        id: `q-08-2`, mod: `mod-08`, topic: `独立主格结构（Ch.19–20）`,
+        q: `将 "The rainfall stopped. The match resumed immediately." 合并为一个含独立主格结构的句子：`,
+        options: [
+          `Stopping the rainfall, the match resumed immediately.`,
+          `Having stopped, the match resumed immediately.`,
+          `The rainfall having stopped, the match resumed immediately.`,
+          `Because the rainfall stopping, the match resumed immediately.`
+        ],
+        ans: 2,
+        explain: `两句主语分别为 The rainfall 与 The match，主语不一致，绝对不能删除前句主语。保留 The rainfall 并将先发生的动作转为 having stopped，构成独立主格。`
+      },
+      {
+        id: `q-08-3`, mod: `mod-08`, topic: `让步倒装去冠词与代词主语不倒装（Ch.22）`,
+        q: `选出倒装句语法完全正确的一项：`,
+        options: [
+          `A hero as he is, he still remains humble.`,
+          `Here comes he with the final report!`,
+          `Only John did pass the difficult examination.`,
+          `Child as he is, he understands the complexity of the situation.`
+        ],
+        ans: 3,
+        explain: `A 单数可数名词提前至 as 前作让步倒装时，必须剥离冠词 a/an（应为 Hero as he is）；B 主语为人称代词 he 时绝不完全倒装（应为 Here he comes）；C Only 修饰主语 John 时保持正常语序不倒装（Only John passed）。D 正确剥离了冠词，完全正确！`
+      },
+      {
+        id: `q-08-4`, mod: `mod-08`, topic: `协同 vs 事实确认 & It was not until 强调句（Ch.22）`,
+        q: `Speaker A: "John is extremely hardworking." — Speaker B: "_______! He works 12 hours a day, and it was not until midnight _______ he finally left."`,
+        options: [
+          `So is he ; did`,
+          `So he is ; that`,
+          `So is he ; that`,
+          `So he is ; did`
+        ],
+        ans: 1,
+        explain: `Speaker B 补充细节确认“John 确实非常努力”（同一人事实确认），保持正常语序不倒装：So he is；后半句为 It was not until... that... 强调句型，固定用 that 连接，且 that 后从句保持陈述语序不倒装。`
+      }
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================
+    var appState = {
+      answers: {},       // { questionId: selectedIndex }
+      mastered: {},      // { modId: true/false }
+      focusFilter: `all`,
+      searchQuery: ``,
+      activeModule: `mod-01`,
+      lab01Idx: 0,
+      lab01Peeled: false,
+      lab02Idx: 0,
+      lab02Stripped: false,
+      lab03Id: `n-pf`,
+      lab04Mode: `stop`,
+      lab05Idx: 0,
+      lab06Idx: 1,
+      lab07Type: `sub`,
+      lab08Idx: 0,
+      lab08Step: 0
+    };
+
+    async function persistState() {
+      var syncEl = document.getElementById(`stat-sync-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (syncEl) syncEl.textContent = `已同步`;
+        } catch (e) {
+          if (syncEl) syncEl.textContent = `暂存本地`;
+        }
+      }
+    }
+
+    // =========================================================
+    // 3. LAB RENDERERS (All hoisted functions)
+    // =========================================================
+    function selectLab01Sample(idx, btn) {
+      appState.lab01Idx = idx;
+      appState.lab01Peeled = false;
+      var tabs = document.querySelectorAll(`#lab-01 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab01();
+      persistState();
+    }
+
+    function toggleLab01Peel() {
+      appState.lab01Peeled = !appState.lab01Peeled;
+      renderLab01();
+      persistState();
+    }
+
+    function renderLab01() {
+      var container = document.getElementById(`lab01-tokens`);
+      var badge = document.getElementById(`lab01-pattern-badge`);
+      var explain = document.getElementById(`lab01-explain`);
+      var btn = document.getElementById(`lab01-peel-btn`);
+      if (!container || !badge || !explain || !btn) return;
+
+      var sample = LAB01_SAMPLES[appState.lab01Idx] || LAB01_SAMPLES[0];
+      var html = ``;
+      for (var i = 0; i < sample.tokens.length; i++) {
+        var t = sample.tokens[i];
+        var cls = `tok`;
+        if (t.type === `mod`) {
+          cls += ` is-modifier`;
+          if (appState.lab01Peeled) cls += ` is-peeled`;
+        } else {
+          if (appState.lab01Peeled) cls += ` is-core`;
+        }
+        html += `<div class="${cls}"><span class="tok-role">${t.role}</span><span class="tok-word">${t.word}</span></div>`;
+      }
+      container.innerHTML = html;
+      badge.textContent = sample.pattern;
+      explain.textContent = sample.explain;
+      btn.textContent = appState.lab01Peeled ? `恢复完整原句（显示修饰成分）` : `剥离修饰语（露出底层简单句骨架）`;
+    }
+
+    function selectLab02Sample(idx, btn) {
+      appState.lab02Idx = idx;
+      appState.lab02Stripped = false;
+      var tabs = document.querySelectorAll(`#lab-02 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab02();
+      persistState();
+    }
+
+    function toggleLab02Strip() {
+      appState.lab02Stripped = !appState.lab02Stripped;
+      renderLab02();
+      persistState();
+    }
+
+    function renderLab02() {
+      var container = document.getElementById(`lab02-tokens`);
+      var explain = document.getElementById(`lab02-explain`);
+      var btn = document.getElementById(`lab02-strip-btn`);
+      if (!container || !explain || !btn) return;
+
+      var sample = LAB02_SAMPLES[appState.lab02Idx] || LAB02_SAMPLES[0];
+      var html = ``;
+      for (var i = 0; i < sample.tokens.length; i++) {
+        var t = sample.tokens[i];
+        var cls = `tok`;
+        if (t.type === `mod`) {
+          cls += ` is-modifier`;
+          if (appState.lab02Stripped) cls += ` is-peeled`;
+        } else if (appState.lab02Stripped) {
+          cls += ` is-core`;
+        }
+        html += `<div class="${cls}"><span class="tok-role">${t.role}</span><span class="tok-word">${t.word}</span></div>`;
+      }
+      container.innerHTML = html;
+      explain.textContent = sample.explain;
+      btn.textContent = appState.lab02Stripped ? `还原干扰成分（查看全句）` : `剥离干扰修饰语（锁定中心词与动词）`;
+    }
+
+    function selectLab03Cell(id) {
+      appState.lab03Id = id;
+      renderLab03();
+      persistState();
+    }
+
+    function renderLab03() {
+      var matrix = document.getElementById(`lab03-matrix`);
+      var detail = document.getElementById(`lab03-detail`);
+      if (!matrix || !detail) return;
+
+      var html = ``;
+      var active = TENSE_MATRIX_DATA[0];
+      for (var i = 0; i < TENSE_MATRIX_DATA.length; i++) {
+        var item = TENSE_MATRIX_DATA[i];
+        var sel = item.id === appState.lab03Id ? ` is-selected` : ``;
+        if (item.id === appState.lab03Id) active = item;
+        html += `<button type="button" class="matrix-cell${sel}" onclick="selectLab03Cell('${item.id}')">
+          <span class="matrix-cell-name">${item.name}</span>
+          <span class="matrix-cell-form">${item.form}</span>
+        </button>`;
+      }
+      matrix.innerHTML = html;
+      detail.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <span class="status-tag">${active.time}</span>
+          <span class="status-tag">${active.aspect}</span>
+          <span class="formula">${active.form}</span>
+        </div>
+        <p style="margin-bottom:var(--space-xs);"><strong>助动词与分词职能拆解：</strong>${active.split}</p>
+        <p style="margin-bottom:var(--space-xs);"><strong>Master 例句：</strong><em>${active.ex}</em></p>
+        <p style="margin-bottom:0; color:var(--tertiary); font-weight:600;"><strong>诊断要点：</strong>${active.note}</p>
+      `;
+    }
+
+    function selectLab04Mode(mode, btn) {
+      appState.lab04Mode = mode;
+      var tabs = document.querySelectorAll(`#lab-04 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab04();
+      persistState();
+    }
+
+    function renderLab04() {
+      var stage = document.getElementById(`lab04-stage`);
+      if (!stage) return;
+      var data = LAB04_MODES[appState.lab04Mode] || LAB04_MODES.stop;
+      var cards = ``;
+      for (var i = 0; i < data.items.length; i++) {
+        var it = data.items[i];
+        cards += `<div class="inset" style="margin-bottom:var(--space-sm);">
+          <div style="margin-bottom:var(--space-xs);"><span class="status-tag">${it.tag}</span></div>
+          <div style="font-weight:800; font-size:1.05rem; margin-bottom:var(--space-xs);"><em>${it.form}</em></div>
+          <div style="font-size:0.9375rem;">${it.meaning}</div>
+        </div>`;
+      }
+      stage.innerHTML = `<h5 style="margin:0 0 var(--space-sm) 0; font-weight:800;">${data.title}</h5>` + cards;
+    }
+
+    function selectLab05Preset(idx, btn) {
+      appState.lab05Idx = idx;
+      var tabs = document.querySelectorAll(`#lab-05 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab05();
+      persistState();
+    }
+
+    function renderLab05() {
+      var stage = document.getElementById(`lab05-stage`);
+      if (!stage) return;
+      var p = LAB05_PRESETS[appState.lab05Idx] || LAB05_PRESETS[0];
+      var html = `<div class="sentence-tokens">`;
+      for (var i = 0; i < p.chips.length; i++) {
+        var c = p.chips[i];
+        var cls = c.code === `N` ? `tok is-core` : `tok`;
+        html += `<div class="${cls}"><span class="tok-role">${c.code} · ${c.label}</span><span class="tok-word">${c.word}</span></div>`;
+      }
+      html += `</div><p style="margin:0 0 var(--space-xs) 0;"><strong>完整短语：</strong><em>${p.sentence}</em></p><p style="margin:0; font-size:0.9375rem;">${p.explain}</p>`;
+      stage.innerHTML = html;
+    }
+
+    function selectLab06Mode(idx, btn) {
+      appState.lab06Idx = idx;
+      var tabs = document.querySelectorAll(`#lab-06 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab06();
+      persistState();
+    }
+
+    function renderLab06() {
+      var stage = document.getElementById(`lab06-stage`);
+      if (!stage) return;
+      var m = LAB06_MODES[appState.lab06Idx] || LAB06_MODES[0];
+      stage.innerHTML = `
+        <div style="margin-bottom:var(--space-sm);"><span class="status-tag">${m.label}</span></div>
+        <div class="split-grid" style="margin:var(--space-sm) 0;">
+          <div class="inset"><span class="stat-label">条件从句 (If-Clause)</span><strong><em>${m.ifPart}</em></strong></div>
+          <div class="inset"><span class="stat-label">主句 (Main Clause)</span><strong><em>${m.mainPart}</em></strong></div>
+        </div>
+        <p style="margin:0; font-size:0.9375rem;"><strong>退格逻辑解析：</strong>${m.logic}</p>
+      `;
+    }
+
+    function selectLab07Type(type, btn) {
+      appState.lab07Type = type;
+      var tabs = document.querySelectorAll(`#lab-07 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab07();
+      persistState();
+    }
+
+    function renderLab07() {
+      var stage = document.getElementById(`lab07-stage`);
+      if (!stage) return;
+      var item = LAB07_TYPES[appState.lab07Type] || LAB07_TYPES.sub;
+      stage.innerHTML = `
+        <h5 style="margin:0 0 var(--space-sm) 0; font-weight:800;">${item.heading}</h5>
+        <div class="inset--positive" style="margin-bottom:var(--space-sm);">
+          <span class="tag-ok">合规示范</span><em>${item.good}</em>
+        </div>
+        <div class="inset--error" style="margin-bottom:var(--space-sm);">
+          <span class="tag-err">常见错误</span><em>${item.bad}</em>
+        </div>
+        <p style="margin:0; font-size:0.9375rem;"><strong>判定铁律：</strong>${item.rule}</p>
+      `;
+    }
+
+    function selectLab08Case(idx, btn) {
+      appState.lab08Idx = idx;
+      appState.lab08Step = 0;
+      var tabs = document.querySelectorAll(`#lab-08 .lab-tab`);
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove(`is-active`);
+      if (btn) btn.classList.add(`is-active`);
+      renderLab08();
+      persistState();
+    }
+
+    function advanceLab08Step() {
+      appState.lab08Step = (appState.lab08Step + 1) % 4;
+      renderLab08();
+      persistState();
+    }
+
+    function renderLab08() {
+      var stage = document.getElementById(`lab08-stage`);
+      if (!stage) return;
+      var c = LAB08_CASES[appState.lab08Idx] || LAB08_CASES[0];
+      var step = appState.lab08Step;
+      var html = `
+        <h5 style="margin:0 0 var(--space-sm) 0; font-weight:800;">${c.title}</h5>
+        <div class="inset" style="margin-bottom:var(--space-sm);">
+          <span class="stat-label">原始复杂句 (Step 0)</span>
+          <strong><em>${c.original}</em></strong>
+        </div>
+      `;
+      if (step >= 1) {
+        html += `<div class="inset" style="margin-bottom:var(--space-sm);"><span class="stat-label">诊断与处理 (Step 1)</span>${c.step1}</div>`;
+      }
+      if (step >= 2) {
+        html += `<div class="inset" style="margin-bottom:var(--space-sm);"><span class="stat-label">结构转换 (Step 2)</span>${c.step2}</div>`;
+      }
+      if (step >= 3) {
+        html += `<div class="inset--positive" style="margin-bottom:var(--space-sm);"><span class="tag-ok">高阶精炼成品 (Step 3)</span><strong><em>${c.result}</em></strong></div>`;
+      }
+      var btnText = step < 3 ? `推进手术步骤 (当前 ${step}/3 → 下一步)` : `重新从 Step 0 演示`;
+      html += `<button type="button" class="button button--small" onclick="advanceLab08Step()">${btnText}</button>`;
+      stage.innerHTML = html;
+    }
+
+    // =========================================================
+    // 4. QUIZ RENDERING & GRADING
+    // =========================================================
+    function renderAllQuizzes() {
+      var modules = [`mod-01`, `mod-02`, `mod-03`, `mod-04`, `mod-05`, `mod-06`, `mod-07`, `mod-08`];
+      var letters = [`A`, `B`, `C`, `D`];
+      for (var m = 0; m < modules.length; m++) {
+        var modId = modules[m];
+        var container = document.getElementById(`quiz-container-` + modId);
+        if (!container) continue;
+        var modQs = [];
+        for (var q = 0; q < QUIZ_BANK.length; q++) {
+          if (QUIZ_BANK[q].mod === modId) modQs.push(QUIZ_BANK[q]);
+        }
+        var html = ``;
+        for (var i = 0; i < modQs.length; i++) {
+          var item = modQs[i];
+          var userAns = appState.answers[item.id];
+          var answered = typeof userAns === `number`;
+          var isCorrect = answered && userAns === item.ans;
+
+          html += `<div class="quiz-card" id="card-${item.id}">
+            <div class="quiz-q-meta">第 ${i + 1} 题 · ${item.topic}</div>
+            <div class="quiz-q-text">${item.q}</div>
+            <div class="quiz-options">`;
+
+          for (var optIdx = 0; optIdx < item.options.length; optIdx++) {
+            var optCls = `quiz-opt`;
+            var disabledAttr = answered ? ` disabled` : ``;
+            if (answered) {
+              if (optIdx === item.ans) optCls += ` is-correct`;
+              else if (optIdx === userAns) optCls += ` is-wrong`;
+            }
+            html += `<button type="button" class="${optCls}"${disabledAttr} onclick="submitQuizAnswer('${item.id}', ${optIdx})">
+              <strong>${letters[optIdx]}.</strong>
+              <span>${item.options[optIdx]}</span>
+            </button>`;
+          }
+
+          var fbCls = `quiz-feedback`;
+          if (answered) fbCls += isCorrect ? ` is-open is-pass` : ` is-open is-fail`;
+          var statusTag = isCorrect
+            ? `<span class="tag-ok">回答正确</span>`
+            : `<span class="tag-err">诊断有误 · 正确答案：${letters[item.ans]}</span>`;
+
+          html += `</div>
+            <div class="${fbCls}" id="fb-${item.id}">
+              <div style="margin-bottom:var(--space-xs);">${statusTag}</div>
+              <p style="margin:0; font-size:0.9375rem;"><strong>深度解析：</strong>${item.explain}</p>
+            </div>
+          </div>`;
+        }
+        container.innerHTML = html;
+      }
+      updateDashboardStats();
+    }
+
+    function submitQuizAnswer(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderAllQuizzes();
+      persistState();
+    }
+
+    function toggleModuleMastered(modId, btn) {
+      appState.mastered[modId] = !appState.mastered[modId];
+      updateMasterButtons();
+      updateDashboardStats();
+      persistState();
+    }
+
+    function updateMasterButtons() {
+      var modules = [`mod-01`, `mod-02`, `mod-03`, `mod-04`, `mod-05`, `mod-06`, `mod-07`, `mod-08`];
+      for (var i = 0; i < modules.length; i++) {
+        var modId = modules[i];
+        var btn = document.getElementById(`master-btn-` + modId);
+        if (!btn) continue;
+        if (appState.mastered[modId]) {
+          btn.textContent = `已掌握（点击取消）`;
+          btn.classList.remove(`button--secondary`);
+        } else {
+          btn.textContent = `标记本章已掌握`;
+          btn.classList.add(`button--secondary`);
+        }
+      }
+    }
+
+    function updateDashboardStats() {
+      var modules = [`mod-01`, `mod-02`, `mod-03`, `mod-04`, `mod-05`, `mod-06`, `mod-07`, `mod-08`];
+      var masteredCount = 0;
+      var totalCorrect = 0;
+      var totalAnswered = 0;
+
+      for (var i = 0; i < modules.length; i++) {
+        var modId = modules[i];
+        if (appState.mastered[modId]) masteredCount++;
+        var modDone = 0;
+        var modCorrect = 0;
+        for (var q = 0; q < QUIZ_BANK.length; q++) {
+          var item = QUIZ_BANK[q];
+          if (item.mod === modId && typeof appState.answers[item.id] === `number`) {
+            modDone++;
+            totalAnswered++;
+            if (appState.answers[item.id] === item.ans) {
+              modCorrect++;
+              totalCorrect++;
+            }
+          }
+        }
+        var tocScore = document.getElementById(`toc-score-` + modId);
+        if (tocScore) tocScore.textContent = modCorrect + `/4`;
+        var modProg = document.getElementById(modId + `-quiz-progress`);
+        if (modProg) modProg.textContent = `已完成 ` + modDone + ` / 4 · 正确 ` + modCorrect;
+      }
+
+      var modEl = document.getElementById(`stat-modules-done`);
+      if (modEl) modEl.textContent = masteredCount + ` / 8`;
+
+      var quizEl = document.getElementById(`stat-quiz-score`);
+      if (quizEl) {
+        var pct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+        quizEl.textContent = totalCorrect + ` / 32 (` + pct + `%)`;
+      }
+    }
+
+    // =========================================================
+    // 5. NAVIGATION, SEARCH, FILTER, RESET & EXPORT
+    // =========================================================
+    function jumpToModule(modId) {
+      appState.activeModule = modId;
+      var links = document.querySelectorAll(`.toc-link`);
+      for (var i = 0; i < links.length; i++) {
+        links[i].classList.toggle(`is-active`, links[i].getAttribute(`data-toc`) === modId);
+      }
+      var sel = document.getElementById(`mobile-jump-select`);
+      if (sel) sel.value = modId;
+
+      var target = document.getElementById(modId);
+      if (target) {
+        target.classList.remove(`is-hidden-by-filter`);
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function setFocusFilter(filterType) {
+      appState.focusFilter = filterType;
+      var chips = document.querySelectorAll(`.chip-btn`);
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle(`is-selected`, chips[i].getAttribute(`data-filter`) === filterType);
+      }
+      applySearchAndFilter();
+      persistState();
+    }
+
+    function clearSearch() {
+      var input = document.getElementById(`grammar-search-input`);
+      if (input) input.value = ``;
+      appState.searchQuery = ``;
+      setFocusFilter(`all`);
+    }
+
+    function applySearchAndFilter() {
+      var input = document.getElementById(`grammar-search-input`);
+      var query = input ? input.value.trim().toLowerCase() : ``;
+      appState.searchQuery = query;
+      var filter = appState.focusFilter || `all`;
+
+      var modules = document.querySelectorAll(`.grammar-module`);
+      var visibleModules = 0;
+
+      for (var i = 0; i < modules.length; i++) {
+        var mod = modules[i];
+        var blocks = mod.querySelectorAll(`[data-kind]`);
+        var labs = mod.querySelectorAll(`.lab-panel`);
+
+        // Handle data-kind blocks visibility
+        for (var b = 0; b < blocks.length; b++) {
+          var kind = blocks[b].getAttribute(`data-kind`);
+          var showKind = (filter === `all`) || (kind === filter);
+          blocks[b].classList.toggle(`is-hidden-by-filter`, !showKind);
+        }
+        for (var l = 0; l < labs.length; l++) {
+          labs[l].classList.toggle(`is-hidden-by-filter`, filter === `quiz` || filter === `trap`);
+        }
+
+        var textMatch = !query || (mod.textContent || ``).toLowerCase().indexOf(query) !== -1;
+        mod.classList.toggle(`is-hidden-by-filter`, !textMatch);
+        if (textMatch) visibleModules++;
+      }
+
+      var statusEl = document.getElementById(`search-status-text`);
+      if (statusEl) {
+        if (query) {
+          statusEl.textContent = `关键词 “` + input.value.trim() + `” 匹配到 ` + visibleModules + ` 个语法模块（提示：可切换筛选标签聚焦核心规则或易错诊所）。`;
+        } else if (filter !== `all`) {
+          var names = { rule: `核心规则与公式`, trap: `考场易错诊所`, compare: `旋元佑 × DK 对比`, quiz: `章末检测题` };
+          statusEl.textContent = `当前聚焦模式：` + (names[filter] || filter) + `（覆盖全部 8 大模块）。`;
+        } else {
+          statusEl.textContent = `当前显示全部 8 大语法模块及 32 道配套检测题。`;
+        }
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次点击确认重置全部记录`;
+        var notice = document.getElementById(`global-action-msg`);
+        if (notice) notice.textContent = `警告：此操作将清空 32 题作答记录与已掌握标记。`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `重置全部学习进度`;
+      }
+      appState.answers = {};
+      appState.mastered = {};
+      renderAllQuizzes();
+      updateMasterButtons();
+      persistState();
+      var notice2 = document.getElementById(`global-action-msg`);
+      if (notice2) notice2.textContent = `已重置全部答题与模块掌握状态。`;
+    }
+
+    function exportStudyNotes() {
+      var lines = [];
+      lines.push(`=== 英语语法系统学习错题与复习清单 ===`);
+      lines.push(`来源：旋元佑《语法俱乐部》× DK《人人学英语 英语语法全书》`);
+      lines.push(``);
+      var letters = [`A`, `B`, `C`, `D`];
+      var wrongCount = 0;
+      var correctCount = 0;
+
+      for (var i = 0; i < QUIZ_BANK.length; i++) {
+        var q = QUIZ_BANK[i];
+        var ans = appState.answers[q.id];
+        if (typeof ans === `number`) {
+          if (ans === q.ans) {
+            correctCount++;
+          } else {
+            wrongCount++;
+            lines.push(`[错题 ${wrongCount}] (${q.topic})`);
+            lines.push(`题目：${q.q}`);
+            lines.push(`你的选择：${letters[ans]}. ${q.options[ans]}`);
+            lines.push(`正确答案：${letters[q.ans]}. ${q.options[q.ans]}`);
+            lines.push(`深度解析：${q.explain}`);
+            lines.push(`----------------------------------------`);
+          }
+        }
+      }
+      lines.unshift(`已作答统计：答对 ${correctCount} 题，错题 ${wrongCount} 题，未作答 ${QUIZ_BANK.length - correctCount - wrongCount} 题。`);
+
+      var content = lines.join(`\n`);
+      var notice = document.getElementById(`global-action-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `english-grammar-review-notes.txt`
+        });
+        if (notice) notice.textContent = `已导出复习清单（含 ${wrongCount} 道错题深度解析）。`;
+      } else {
+        if (notice) notice.textContent = `当前环境暂不支持文件下载，已完成 ${correctCount} 题，错题 ${wrongCount} 题。`;
+      }
+    }
+
+    // =========================================================
+    // 6. INITIALIZATION
+    // =========================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers) appState.answers = saved.answers;
+            if (saved.mastered) appState.mastered = saved.mastered;
+            if (saved.focusFilter) appState.focusFilter = saved.focusFilter;
+            if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+            if (typeof saved.lab01Idx === `number`) appState.lab01Idx = saved.lab01Idx;
+            if (typeof saved.lab01Peeled === `boolean`) appState.lab01Peeled = saved.lab01Peeled;
+            if (typeof saved.lab02Idx === `number`) appState.lab02Idx = saved.lab02Idx;
+            if (typeof saved.lab02Stripped === `boolean`) appState.lab02Stripped = saved.lab02Stripped;
+            if (saved.lab03Id) appState.lab03Id = saved.lab03Id;
+            if (saved.lab04Mode) appState.lab04Mode = saved.lab04Mode;
+            if (typeof saved.lab05Idx === `number`) appState.lab05Idx = saved.lab05Idx;
+            if (typeof saved.lab06Idx === `number`) appState.lab06Idx = saved.lab06Idx;
+            if (saved.lab07Type) appState.lab07Type = saved.lab07Type;
+            if (typeof saved.lab08Idx === `number`) appState.lab08Idx = saved.lab08Idx;
+            if (typeof saved.lab08Step === `number`) appState.lab08Step = saved.lab08Step;
+          }
+        } catch (e) {
+          // Proceed with default state
+        }
+      }
+
+      // Restore search & filter UI
+      var searchInput = document.getElementById(`grammar-search-input`);
+      if (searchInput && appState.searchQuery) searchInput.value = appState.searchQuery;
+      var chips = document.querySelectorAll(`.chip-btn`);
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle(`is-selected`, chips[i].getAttribute(`data-filter`) === appState.focusFilter);
+      }
+
+      renderLab01();
+      renderLab02();
+      renderLab03();
+      renderLab04();
+      renderLab05();
+      renderLab06();
+      renderLab07();
+      renderLab08();
+      renderAllQuizzes();
+      updateMasterButtons();
+      applySearchAndFilter();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
